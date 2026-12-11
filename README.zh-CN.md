@@ -1,10 +1,12 @@
-# AANS · ASTER × AXIOMA Naming Standard
+# AANS · 服务器命名规范与云资源命名示例
 
-**0.3 · 工作草案**
+**0.3 · 工作草案** · ASTER × AXIOMA Naming Standard
 
-[English](README.md) · [Русский](README.ru.md) · 简体中文 · [日本語](README.ja.md)
+[English](README.md) · [Русский](README.ru.md) · 简体中文 · [日本語](README.ja.md) · [在线文档](https://aka-gid.github.io/AANS/zh-cn/)
 
-AANS 帮助小型运维团队为资源命名，并把清单交给 AI 助手。试用时可以保留平台上现有的主机名。
+AANS 是一套面向运维团队的服务器命名规范。你可以保留现有主机名，在资产台账中标注虚拟机的用途，再把清单按功能分组交给 AI 助手。
+
+[服务器命名示例：如何区分开发环境和生产环境](docs/zh-CN/examples.md)
 
 | [使用指南 →](docs/zh-CN/people.md) | [AI 助手指南 →](docs/zh-CN/ai.md) | [速查表 →](docs/zh-CN/reference.md) |
 | --- | --- | --- |

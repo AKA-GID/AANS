@@ -1,10 +1,14 @@
-# AANS · ASTER × AXIOMA Naming Standard
+# AANS · Server naming conventions for infrastructure teams
 
-**0.3 · Working draft**
+**0.3 · Working draft** · ASTER × AXIOMA Naming Standard
 
-English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Documentation](https://aka-gid.github.io/AANS/)
 
-AANS gives a small infrastructure team a consistent way to label machines and share an inventory with an AI assistant. You can try it alongside your existing hostnames.
+AANS helps small teams name servers, keep track of virtual machines and share infrastructure inventories with AI assistants. Keep your existing hostnames and add AANS labels in a spreadsheet or asset register.
+
+[Server naming examples for development and production](docs/en/examples.md)
+
+[服务器命名规范与云资源命名示例](README.zh-CN.md) · [サーバーの命名規則とホスト名の付け方](README.ja.md)
 
 | [For people →](docs/en/people.md) | [For AI →](docs/en/ai.md) | [Reference →](docs/reference.md) |
 | --- | --- | --- |

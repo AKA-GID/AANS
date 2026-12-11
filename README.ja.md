@@ -1,10 +1,12 @@
-# AANS · ASTER × AXIOMA Naming Standard
+# AANS · サーバーの命名規則とホスト名の付け方
 
-**0.3 · 作業草案**
+**0.3 · 作業草案** · ASTER × AXIOMA Naming Standard
 
-[English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · 日本語
+[English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · 日本語 · [ドキュメントサイト](https://aka-gid.github.io/AANS/ja/)
 
-AANS は、小規模なチームがインフラ資源に一貫した名前を付け、一覧を AI アシスタントと共有するための規約です。既存のホスト名を変えずに試せます。
+AANS は、サーバーやクラウドリソースの命名規則を決めたいチーム向けのガイドです。既存のホスト名を変えずに、構成管理台帳で仮想マシンの用途を区別し、一覧を AI に渡せます。
+
+[開発環境と本番環境のサーバー命名例](docs/ja/examples.md)
 
 | [利用ガイド →](docs/ja/people.md) | [AI 向けガイド →](docs/ja/ai.md) | [早見表 →](docs/ja/reference.md) |
 | --- | --- | --- |
