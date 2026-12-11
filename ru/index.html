@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Именование серверов и облачных ресурсов | AANS 0.3</title><meta name="description" content="Как подписать серверы и виртуальные машины, сохраняя имена хостов. Примеры для лаборатории и передачи списка ресурсов ИИ.">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/ru/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Именование серверов и облачных ресурсов | AANS"><meta property="og:description" content="Как подписать серверы и виртуальные машины, сохраняя имена хостов. Примеры для лаборатории и передачи списка ресурсов ИИ."><meta property="og:url" content="https://aka-gid.github.io/AANS/ru/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-ru.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Именование серверов и облачных ресурсов","headline":"Именование серверов и облачных ресурсов","inLanguage":"ru","url":"https://aka-gid.github.io/AANS/ru/","description":"Как подписать серверы и виртуальные машины, сохраняя имена хостов. Примеры для лаборатории и передачи списка ресурсов ИИ.","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/ru/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/" aria-current="true">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/ru/" aria-current="page">Обзор</a><a href="https://aka-gid.github.io/AANS/ru/server-naming-examples/">Примеры</a><a href="https://aka-gid.github.io/AANS/ru/naming-guide/">Именование</a><a href="https://aka-gid.github.io/AANS/ru/ai-inventory/">Для ИИ</a><a href="https://aka-gid.github.io/AANS/ru/token-comparison/">Замеры</a><a href="https://aka-gid.github.io/AANS/ru/dictionary/">Словарь</a></aside><article><small>ASTER × AXIOMA / Обзор</small><h1>Именование серверов и облачных ресурсов</h1><p>AANS помогает небольшой команде именовать серверы, вести учёт виртуальных машин и передавать списки ресурсов ИИ. Существующие имена хостов можно сохранить, добавив подписи AANS в таблицу или реестр.</p><div class="sample"><span><b>caelis</b>Серия</span><span><b>or</b>Роль</span><span><b>sy</b>Уточнение</span><span><b>07</b>Номер</span></div>
+<p><a href="https://aka-gid.github.io/AANS/ru/server-naming-examples/">Примеры имён серверов для разработки и продакшена</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><a href="https://aka-gid.github.io/AANS/ru/naming-guide/">Для людей →</a></th>
+<th><a href="https://aka-gid.github.io/AANS/ru/ai-inventory/">Для ИИ →</a></th>
+<th><a href="https://aka-gid.github.io/AANS/ru/dictionary/">Справочник →</a></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Как назвать ресурс и отследить изменения</td>
+<td>Готовый запрос и проверка ответа</td>
+<td>Серии, функции и контекст</td>
+</tr>
+</tbody></table></div>
+<h2 id="как-прочитать-имя">Как прочитать имя</h2>
+<p><code>caelis-or-sy-07</code> — машина № 07 из серии Caelis. Она предоставляет вычислительные ресурсы для занятий.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>caelis</code></th>
+<th><code>or</code></th>
+<th><code>sy</code></th>
+<th><code>07</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Серия ASTER</td>
+<td>Основная функция</td>
+<td>Необязательное уточнение</td>
+<td>Номер экземпляра</td>
+</tr>
+</tbody></table></div>
+<p><strong>Порядок важен.</strong> Студент получает виртуальную машину для вычислений — выбираем <code>or-sy</code>. Преподаватель получает учебную платформу со встроенной средой вычислений — выбираем <code>sy-or</code>.</p>
+<h2 id="как-передать-список">Как передать список</h2>
+<p>Четыре машины в одной среде разработки помещаются в две строки.</p>
+<pre><code class="language-text">lab dev vm
+caelis compute education 01-03,07
+</code></pre>
+<p>Первая строка задаёт пространство учёта, среду и тип ресурса. Вторая перечисляет номера <strong>01, 02, 03 и 07</strong>. Пропуски сохраняются. Слова помогают прочитать список без предварительного изучения кодов.</p>
+<p>Постоянный ключ последней машины — <code>lab-caelis-07</code>. При смене роли он сохраняется. Чтобы отличить смену роли от замены самой машины, отдельно храните идентификатор экземпляра на платформе.</p>
+<h2 id="когда-применять">Когда применять</h2>
+<p>Начните с учебной лаборатории, домашнего сервера или небольшого каталога с повторяющимися ролями. Для операций на платформе сохраняйте её собственные ID и метки. При разовом запросе обычная таблица может обойтись дешевле с учётом инструкции для ИИ.</p>
+<p>В репозитории <strong>только методички</strong>. Все примеры вымышлены. Устанавливать ничего не нужно.</p>
+<p><strong>Когда AANS выигрывает.</strong> Для 48 машин с повторяющимися ролями список занял 116 токенов против 127 у TOON с группировкой и 122 у таблицы. Формат уже знаком получателю, перестановка строк разрешена (<code>o200k_base</code>). При сохранении порядка AANS понадобился 331 токен.</p>
+<p><strong>Ближайшие инструменты.</strong> В первую очередь планируем выпустить проверку имён и консольную утилиту для упаковки и восстановления списков. Локальные прототипы уже работают. Дата публичного выпуска пока не назначена.</p>
+<p><a href="https://aka-gid.github.io/AANS/ru/token-comparison/">Когда AANS выигрывает и какие инструменты готовятся</a></p>
+<p><a href="https://aka-gid.github.io/AANS/ru/naming-guide/#%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B4-%D1%82%D0%BE%D0%BA%D0%B5%D0%BD%D0%BE%D0%B2">Расход токенов и ограничения</a> · <a href="https://aka-gid.github.io/AANS/ru/ai-inventory/#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0">Проверка ответа ИИ</a> · <a href="https://github.com/AKA-GID/AANS/issues">Сообщить о неоднозначном примере</a></p>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/README.ru.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">Обратная связь ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

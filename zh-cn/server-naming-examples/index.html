@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服务器命名示例：如何区分开发环境和生产环境 | AANS 0.3</title><meta name="description" content="用两台云服务器演示主机名、环境、用途和逻辑键的写法，避免在运维工单中混淆开发与生产环境。">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/server-naming-examples/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/server-naming-examples/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/server-naming-examples/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="服务器命名示例：如何区分开发环境和生产环境 | AANS"><meta property="og:description" content="用两台云服务器演示主机名、环境、用途和逻辑键的写法，避免在运维工单中混淆开发与生产环境。"><meta property="og:url" content="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-zh-CN.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"服务器命名示例：如何区分开发环境和生产环境","headline":"服务器命名示例：如何区分开发环境和生产环境","inLanguage":"zh-CN","url":"https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/","description":"用两台云服务器演示主机名、环境、用途和逻辑键的写法，避免在运维工单中混淆开发与生产环境。","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/zh-cn/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/server-naming-examples/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/server-naming-examples/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/" aria-current="true">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/zh-cn/">概览</a><a href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/" aria-current="page">命名示例</a><a href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">使用指南</a><a href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">AI 助手</a><a href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">词元对比</a><a href="https://aka-gid.github.io/AANS/zh-cn/dictionary/">速查表</a></aside><article><small>ASTER × AXIOMA / 命名示例</small><h1>服务器命名示例：如何区分开发环境和生产环境</h1><p>假设你维护同一门课程的两台云服务器。一台用来验证改动，另一台面向学生。工单里只写“教学服务器”，值班同事很容易选错。可以先在现有的服务器资产清单中增加几列。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>主机名</th>
+<th>环境</th>
+<th>AANS 名称</th>
+<th>逻辑键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>course-dev-01</code></td>
+<td><code>dev</code></td>
+<td><code>caelis-sy-or-01</code></td>
+<td><code>lab-caelis-01</code></td>
+</tr>
+<tr>
+<td><code>course-prod-01</code></td>
+<td><code>prod</code></td>
+<td><code>caelis-sy-or-02</code></td>
+<td><code>lab-caelis-02</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="已有主机名需要修改吗？">已有主机名需要修改吗？</h2>
+<p>保留第一列的主机名，继续用它操作云平台。AANS 名称说明服务用途，逻辑键用于关联历史记录。工单中建议同时写明台账来源、环境和逻辑键，例如 <code>campus1 / prod / lab-caelis-02</code>。</p>
+<h2 id="开发和生产环境能否都从-01-开始编号？">开发和生产环境能否都从 01 开始编号？</h2>
+<p>只有命名空间或系列不同时才可以。这里的两台虚拟机都属于命名空间 <code>lab</code> 和系列 <code>caelis</code>，因此编号必须不同。仅改变环境不会产生新的逻辑键。另存云平台的实例 UID，便于识别机器是否已被替换。</p>
+<h2 id="如何把服务器清单交给-ai-助手？">如何把服务器清单交给 AI 助手？</h2>
+<p>分别复制下面两个数据包。每个数据包中的资源必须属于同一命名空间、环境和类型。另行注明台账来源，并保留主次功能的顺序。</p>
+<pre><code class="language-text">lab dev vm
+caelis education compute 01
+</code></pre>
+<pre><code class="language-text">lab prod vm
+caelis education compute 02
+</code></pre>
+<p>可以让助手返回生产环境中提供课程服务的机器的逻辑键。正确答案是 <code>lab-caelis-02</code>。如果只返回 <code>02</code>，就丢失了系列和命名空间。</p>
+<h2 id="什么时候用普通表格就够了？">什么时候用普通表格就够了？</h2>
+<p>只有两台机器时，直接看表格可能更方便。如果大量机器的功能相同，再试试分组。比较时记得把给 AI 的说明文字也算进去。</p>
+<p><a href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">查看词元用量对比</a> · <a href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">使用指南</a></p>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/zh-CN/examples.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">问题反馈 ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

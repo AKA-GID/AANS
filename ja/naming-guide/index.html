@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仮想マシンの命名ルールと構成管理台帳の作り方 | AANS 0.3</title><meta name="description" content="実習室のサーバーを例に、系列や役割、連番の決め方、番号の重複防止、UID で機器交換を追う手順を解説します。">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/ja/naming-guide/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/naming-guide/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/naming-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/naming-guide/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/naming-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="仮想マシンの命名ルールと構成管理台帳の作り方 | AANS"><meta property="og:description" content="実習室のサーバーを例に、系列や役割、連番の決め方、番号の重複防止、UID で機器交換を追う手順を解説します。"><meta property="og:url" content="https://aka-gid.github.io/AANS/ja/naming-guide/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-ja.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"仮想マシンの命名ルールと構成管理台帳の作り方","headline":"仮想マシンの命名ルールと構成管理台帳の作り方","inLanguage":"ja","url":"https://aka-gid.github.io/AANS/ja/naming-guide/","description":"実習室のサーバーを例に、系列や役割、連番の決め方、番号の重複防止、UID で機器交換を追う手順を解説します。","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/ja/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/naming-guide/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/naming-guide/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/naming-guide/" aria-current="true">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/ja/">概要</a><a href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">命名例</a><a href="https://aka-gid.github.io/AANS/ja/naming-guide/" aria-current="page">利用ガイド</a><a href="https://aka-gid.github.io/AANS/ja/ai-inventory/">AI 向け</a><a href="https://aka-gid.github.io/AANS/ja/token-comparison/">比較結果</a><a href="https://aka-gid.github.io/AANS/ja/dictionary/">早見表</a></aside><article><small>ASTER × AXIOMA / 利用ガイド</small><h1>仮想マシンの命名ルールと構成管理台帳の作り方</h1><h2 id="実習室で試す">実習室で試す</h2>
+<p>実習室では学生に演習用の仮想マシンを貸し出しています。別のマシンではサンプルを実行できる授業用プラットフォームが動いています。どちらも教育と計算に関わります。主な役割を決めるには、停止したときに利用者が何を使えなくなるかを考えます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>リソース</th>
+<th>名前</th>
+<th>停止すると使えなくなるもの</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>学生用 VM</td>
+<td><code>caelis-or-sy-01</code></td>
+<td>授業用の計算環境</td>
+</tr>
+<tr>
+<td>授業用プラットフォームの VM</td>
+<td><code>caelis-sy-or-04</code></td>
+<td>授業コンテンツ</td>
+</tr>
+<tr>
+<td>ファイルサーバー</td>
+<td><code>thalor-va-01</code></td>
+<td>ファイルへのアクセス</td>
+</tr>
+</tbody></table></div>
+<h3 id="名前を付ける">名前を付ける</h3>
+<p>書式は <code>series-primary[-secondary]-nn</code> です。角括弧は省略できる部分を示します。実際の名前に括弧は含めません。</p>
+<ol>
+<li><code>lab</code> など、長期的に使える管理範囲を決めます。環境と種別は別に記録します。</li>
+<li><a href="https://aka-gid.github.io/AANS/ja/dictionary/">早見表</a>から ASTER 系列を選びます。既存のグループに加える場合は、その系列を引き継げます。</li>
+<li>主な機能に対応する AXIOMA コードを一つ選びます。区別に役立つ場合のみ別のコードを補足し、残りの機能は台帳に記録します。</li>
+<li><strong>管理範囲と系列の組</strong>ごとに 2 桁の番号を確保します。環境、事業者、種別が違っても同じ番号枠を使います。稼働中と退役済みの両方を確認し、担当者の一本化やデータベースの一意制約で二重発行を防ぎます。</li>
+<li>AANS の名前、論理キー、プラットフォーム上の名前、インスタンス ID を一緒に記録します。プラットフォーム側で指定された名前はそのまま使えます。</li>
+</ol>
+<p>退役した番号は再利用しません。99 番まで使ったら、新規リソースには別の管理範囲を設けます。頻繁に番号が足りなくなる場合は、より多くの識別子を扱える方式を検討してください。</p>
+<h3 id="迷ったときの判断">迷ったときの判断</h3>
+<p>GPU マシンなら、誰が何に使うかを確認します。学生の実習用 VM には <code>or-sy</code>、モデル処理専用の計算基盤には <code>or-ae</code>、推論サービスには <code>ae</code> 単独が候補です。利用者層、ハードウェア、処理内容がすべて重要なら、別々の項目として管理します。</p>
+<h2 id="変更履歴を残す">変更履歴を残す</h2>
+<p>名前は現在のサービスを表します。役割が変わっても論理キー <code>scope-series-nn</code> は維持します。プラットフォームがインスタンスの存続中に一意で安定した UID を保証する場合は、その UID で実体を識別できます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>出来事</th>
+<th>論理キー</th>
+<th>名前</th>
+<th>プラットフォームの UID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>登録</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-sy-01</code></td>
+<td><code>u17</code></td>
+</tr>
+<tr>
+<td>AI 処理に転用</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-ae-01</code></td>
+<td><code>u17</code></td>
+</tr>
+<tr>
+<td>同じ役割を引き継ぐ機器に交換</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-ae-01</code></td>
+<td><code>u42</code></td>
+</tr>
+</tbody></table></div>
+<p>個別にアクセスできる VM が同時に 2 台存在する場合は、別々のキーを割り当てます。複数の台帳を統合する場合は、キーごとに出典を付けます。役割が異なっていても、キーの重複は確認が必要です。</p>
+<p>スナップショットを手作業で比較するときは、先頭行に出典と管理範囲を書きます。続く各行には環境、種別、UID、プラットフォーム上の名前、AANS の名前を順に並べます。</p>
+<pre><code class="language-text">cluster1 lab
+dev vm u17 vm-lab-01 caelis-or-sy-01
+prod vm u22 vm-prod-02 caelis-or-ae-02
+</code></pre>
+<p>出典と管理範囲が同じスナップショットだけを比較します。キーや UID の重複、同じ UID の別キーへの移動を見つけたら、比較を中断して原因を調べます。行が消えただけでは削除と断定できません。過去の問い合わせを検索できるように名前の変更履歴も残します。</p>
+<h2 id="一覧を-ai-に渡す">一覧を AI に渡す</h2>
+<p>同じ時点の一覧を用意します。出典、管理範囲、環境、種別の組ごとにパケットを分けます。個人用のメモや不要な識別子を除きます。パケットに入るのは選択した項目だけなので、照合用に元の台帳を保管してください。</p>
+<pre><code class="language-text">lab dev vm
+caelis compute education 01-03,07
+caelis education compute 04
+thalor storage none 01
+</code></pre>
+<p>展開すると 6 件です。二つの 01 は系列が異なります。正確に探すには、主な機能と補足を別々に絞り込みます。文字列 <code>or</code> で検索すると <code>thalor</code> にも一致します。</p>
+<p>順序が重要なら、元の並びを保って展開後の順序を確認します。それ以外は、キーと対応する役割の組を照合します。件数だけでは番号の入れ替わりを検出できません。<a href="https://aka-gid.github.io/AANS/ja/ai-inventory/#%E5%9B%9E%E7%AD%94%E3%81%AE%E7%A2%BA%E8%AA%8D">回答の確認</a>も参照してください。</p>
+<h2 id="試行時のチェック項目">試行時のチェック項目</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 2 人が同じ資源を独立に分類し、判断の違いを解消した。</li>
+<li><input disabled="" type="checkbox"> 転送時にキーや UID の重複、番号の欠落がなかった。</li>
+<li><input disabled="" type="checkbox"> 受け手が欠番と役割の逆転を含む例に正しく回答した。</li>
+<li><input disabled="" type="checkbox"> 説明を含むリクエスト全体で導入の効果を確認した。</li>
+</ul>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/ja/people.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">フィードバック ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

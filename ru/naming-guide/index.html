@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как назвать виртуальную машину и отследить замену | AANS 0.3</title><meta name="description" content="Выбор серии, роли и номера. Как избежать совпадения ключей и отличить смену роли от замены виртуальной машины.">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/ru/naming-guide/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/naming-guide/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/naming-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/naming-guide/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/naming-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как назвать виртуальную машину и отследить замену | AANS"><meta property="og:description" content="Выбор серии, роли и номера. Как избежать совпадения ключей и отличить смену роли от замены виртуальной машины."><meta property="og:url" content="https://aka-gid.github.io/AANS/ru/naming-guide/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-ru.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Как назвать виртуальную машину и отследить замену","headline":"Как назвать виртуальную машину и отследить замену","inLanguage":"ru","url":"https://aka-gid.github.io/AANS/ru/naming-guide/","description":"Выбор серии, роли и номера. Как избежать совпадения ключей и отличить смену роли от замены виртуальной машины.","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/ru/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/naming-guide/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/naming-guide/" aria-current="true">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/naming-guide/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/ru/">Обзор</a><a href="https://aka-gid.github.io/AANS/ru/server-naming-examples/">Примеры</a><a href="https://aka-gid.github.io/AANS/ru/naming-guide/" aria-current="page">Именование</a><a href="https://aka-gid.github.io/AANS/ru/ai-inventory/">Для ИИ</a><a href="https://aka-gid.github.io/AANS/ru/token-comparison/">Замеры</a><a href="https://aka-gid.github.io/AANS/ru/dictionary/">Словарь</a></aside><article><small>ASTER × AXIOMA / Именование</small><h1>Как назвать виртуальную машину и отследить замену</h1><h2 id="начните-с-одной-лаборатории">Начните с одной лаборатории</h2>
+<p>Лаборатория выдаёт студентам виртуальные машины для практики. На отдельной машине работает учебная платформа, где можно запускать примеры. Обе задачи связаны с обучением и вычислениями. Чтобы выбрать основную роль, спросите, какую услугу пользователь потеряет при отключении машины.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ресурс</th>
+<th>Имя</th>
+<th>Что станет недоступно</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Машина студента</td>
+<td><code>caelis-or-sy-01</code></td>
+<td>Вычислительная среда для практики</td>
+</tr>
+<tr>
+<td>Машина учебной платформы</td>
+<td><code>caelis-sy-or-04</code></td>
+<td>Сам учебный курс</td>
+</tr>
+<tr>
+<td>Файловый сервер</td>
+<td><code>thalor-va-01</code></td>
+<td>Доступ к файлам</td>
+</tr>
+</tbody></table></div>
+<h3 id="как-назначить-имя">Как назначить имя</h3>
+<p>Шаблон — <code>series-primary[-secondary]-nn</code>. В квадратных скобках указана необязательная часть. В само имя скобки не входят.</p>
+<ol>
+<li>Выберите постоянное пространство учёта, например <code>lab</code>. Среду и тип храните отдельно.</li>
+<li>Выберите серию ASTER из <a href="https://aka-gid.github.io/AANS/ru/dictionary/">справочника</a>. Для новой машины в существующей группе обычно подходит серия её соседей.</li>
+<li>Укажите один основной код AXIOMA. Добавьте второй, отличный от первого, если он поможет различать ресурсы. Остальные функции запишите в карточке.</li>
+<li>Зарезервируйте двузначный номер для пары <strong>пространство + серия</strong>. Нумерация сквозная для всех сред, провайдеров и типов. Проверьте действующие и выведенные из эксплуатации записи. Чтобы два человека не выдали один номер одновременно, назначьте ответственного или задайте ограничение уникальности в базе.</li>
+<li>Сохраните вместе подпись AANS, постоянный ключ, имя на платформе и ID экземпляра. Действующее имя на платформе можно оставить без изменений.</li>
+</ol>
+<p>Выбывшие номера не выдавайте повторно. После 99 заведите новое пространство для новых ресурсов. Если такое происходит часто, для вашего каталога лучше подойдёт схема с большим запасом номеров.</p>
+<h3 id="как-разобраться-со-спорными-ролями">Как разобраться со спорными ролями</h3>
+<p>Уточните, кто пользуется GPU-машиной и зачем. Студентам для практикума подходит <code>or-sy</code>, вычислительному пулу для моделей — <code>or-ae</code>, сервису выполнения готовой модели может хватить <code>ae</code>. Если важны и аудитория, и оборудование, и нагрузка, заведите для них отдельные поля.</p>
+<h2 id="как-сохранить-историю-машины">Как сохранить историю машины</h2>
+<p>Подпись описывает текущую услугу. Постоянный ключ <code>scope-series-nn</code> сохраняется при смене роли. UID указывает на конкретный экземпляр, если платформа гарантирует это свойство.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Событие</th>
+<th>Постоянный ключ</th>
+<th>Подпись</th>
+<th>UID платформы</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Регистрация</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-sy-01</code></td>
+<td><code>u17</code></td>
+</tr>
+<tr>
+<td>Переход на задачи ИИ</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-ae-01</code></td>
+<td><code>u17</code></td>
+</tr>
+<tr>
+<td>Замена машины на том же месте</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-ae-01</code></td>
+<td><code>u42</code></td>
+</tr>
+</tbody></table></div>
+<p>Если две самостоятельные машины работают одновременно, выдайте разные ключи. Для объединения каталогов добавьте к каждому ключу источник. Совпадение ключей требует проверки даже при разных ролях.</p>
+<p>Для сверки снимков укажите в первой строке источник и пространство. Затем для каждой машины запишите среду, тип, UID, имя на платформе и подпись AANS.</p>
+<pre><code class="language-text">cluster1 lab
+dev vm u17 vm-lab-01 caelis-or-sy-01
+prod vm u22 vm-prod-02 caelis-or-ae-02
+</code></pre>
+<p>Сверяйте снимки одного источника и пространства. При повторе ключа, дубликате UID или переносе UID на другой ключ остановите сверку. Пропущенная строка ещё не доказывает удаление машины. Храните историю подписей для поиска старых заявок.</p>
+<h2 id="как-передать-список-ии">Как передать список ИИ</h2>
+<p>Возьмите снимок на один момент времени. Для каждого сочетания источника, пространства, среды и типа подготовьте отдельный пакет. Уберите личные заметки и лишние идентификаторы. Пакет сохраняет только выбранные поля. Оригинал каталога понадобится для сверки.</p>
+<pre><code class="language-text">lab dev vm
+caelis compute education 01-03,07
+caelis education compute 04
+thalor storage none 01
+</code></pre>
+<p>Здесь шесть записей. Два номера 01 относятся к разным сериям. Для точного поиска фильтруйте отдельные поля основной и дополнительной роли. Поиск по буквам <code>or</code> заодно найдёт <code>thalor</code>.</p>
+<p>Если порядок важен, сохраните его и проверьте последовательность после распаковки. В остальных случаях сравните множество ключей <strong>вместе с их ролями</strong>. Совпадение количества строк не выявит подмену одного номера другим. См. <a href="https://aka-gid.github.io/AANS/ru/ai-inventory/#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0">пример проверки</a>.</p>
+<h2 id="расход-токенов">Расход токенов</h2>
+<p>В пробном замере было 101 вымышленное устройство в шести пакетах с заголовком <code>lab dev vm</code>. В таблице приведена сумма входных токенов по tiktoken 0.14.0. Вопрос, служебное обрамление сообщения и ответ исключены. Перестановка строк разрешена.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Представление</th>
+<th align="right">o200k_base</th>
+<th align="right">cl100k_base</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Полные имена словами по одному в строке</td>
+<td align="right">819</td>
+<td align="right">843</td>
+</tr>
+<tr>
+<td>Таблица по сериям с диапазонами</td>
+<td align="right">373</td>
+<td align="right">376</td>
+</tr>
+<tr>
+<td>Самая короткая допустимая запись AANS для каждого пакета</td>
+<td align="right">359</td>
+<td align="right">362</td>
+</tr>
+<tr>
+<td>Те же пакеты AANS с русской инструкцией при каждой из шести отправок</td>
+<td align="right">887</td>
+<td align="right">1 220</td>
+</tr>
+</tbody></table></div>
+<p>Основную экономию дала группировка. Относительно таблицы AANS сэкономила всего 14 токенов в каждой кодировке. В последней строке только AANS требовала дополнительного объяснения по 88 или 143 токена на пакет. Это пример цены знакомства с форматом. Запрос из методички для ИИ приведён отдельно и в этот замер не входит.</p>
+<p>В своём эксперименте сравните полный текст запросов, проверьте возвращённые ключи и замерьте время до правильного ответа. По числу токенов нельзя судить о скорости ответа, частоте ошибок человека или точности модели.</p>
+<h2 id="проверка-перед-внедрением">Проверка перед внедрением</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Два человека независимо выбрали роли для одних и тех же ресурсов и разобрали расхождения.</li>
+<li><input disabled="" type="checkbox"> При передаче не возникли конфликты ключей, дубликаты UID или потери номеров.</li>
+<li><input disabled="" type="checkbox"> Получатель прошёл <a href="https://aka-gid.github.io/AANS/ru/ai-inventory/#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0">проверку ответа</a> с пропусками и обратным порядком ролей.</li>
+<li><input disabled="" type="checkbox"> Польза для конкретной задачи оправдывает стоимость инструкции в полном запросе.</li>
+</ul>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/ru/people.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">Обратная связь ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

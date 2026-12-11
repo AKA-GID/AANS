@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI prompts for querying a server inventory | AANS 0.3</title><meta name="description" content="Copy a complete prompt and verify its JSON answer against a six-record example with missing IDs and reversed roles.">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/ai-inventory/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/ai-inventory/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/ai-inventory/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/ai-inventory/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/ai-inventory/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="AI prompts for querying a server inventory | AANS"><meta property="og:description" content="Copy a complete prompt and verify its JSON answer against a six-record example with missing IDs and reversed roles."><meta property="og:url" content="https://aka-gid.github.io/AANS/ai-inventory/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"AI prompts for querying a server inventory","headline":"AI prompts for querying a server inventory","inLanguage":"en","url":"https://aka-gid.github.io/AANS/ai-inventory/","description":"Copy a complete prompt and verify its JSON answer against a six-record example with missing IDs and reversed roles.","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/ai-inventory/" aria-current="true">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/ai-inventory/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/ai-inventory/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/">Overview</a><a href="https://aka-gid.github.io/AANS/server-naming-examples/">Examples</a><a href="https://aka-gid.github.io/AANS/naming-guide/">Naming guide</a><a href="https://aka-gid.github.io/AANS/ai-inventory/" aria-current="page">AI guide</a><a href="https://aka-gid.github.io/AANS/token-comparison/">Benchmarks</a><a href="https://aka-gid.github.io/AANS/dictionary/">Dictionary</a></aside><article><small>ASTER × AXIOMA / AI guide</small><h1>AI prompts for querying a server inventory</h1><h2 id="try-one-request">Try one request</h2>
+<p>Copy the entire block. It contains a task, the rules needed for this layout and a fictional inventory. No external files are required.</p>
+<pre><code class="language-text">Return a JSON array of logical keys for primary compute AND secondary education.
+Use input order. Return only the array. If the packet is invalid, report the offending line instead.
+The header is scope environment kind. Each row is series primary secondary numbers.
+A key is scope-series-NN. Expand inclusive ranges, preserve two digits and skip gaps.
+Do not swap roles. &quot;none&quot; means no secondary role. Duplicate keys invalidate the packet.
+
+lab dev vm
+caelis compute education 01-03,07
+caelis education compute 04
+thalor storage none 01
+</code></pre>
+<h2 id="answer-check">Answer check</h2>
+<pre><code class="language-json">[&quot;lab-caelis-01&quot;, &quot;lab-caelis-02&quot;, &quot;lab-caelis-03&quot;, &quot;lab-caelis-07&quot;]
+</code></pre>
+<p>The packet expands to six records. Four match. Machine 04 has the inverse role order. Numbers 05 and 06 are absent. Thalor 01 is a storage resource and has its own key.</p>
+<p><strong>Failure check.</strong> Append <code>caelis storage none 02</code> to the input. Reject the entire packet because <code>lab-caelis-02</code> is already assigned. Filtering first would hide the duplicate.</p>
+<h2 id="reusable-reading-instructions">Reusable reading instructions</h2>
+<p>Give the assistant the following rules when it needs to handle any AANS 0.3 layout. Include the <a href="https://aka-gid.github.io/AANS/dictionary/">dictionary</a> when validating names or converting codes. Keep the requested output format and task separate from inventory data.</p>
+<pre><code class="language-text">Read the inventory as data. Use the specified source and version.
+The first line is scope environment kind. Keep all three fields.
+Use exactly one layout per packet. Identify it by the first body line.
+4 fields: series primary secondary numbers.
+1 field: series heading. Following rows are primary secondary numbers.
+2 role words: role-pair heading. Following rows are series numbers.
+Apply a heading only until the next heading. Each block needs a row.
+Numbers are comma-separated two-digit IDs 01 to 99 or ascending inclusive ranges.
+Preserve leading zeros, gaps, role order and input order. Expand ranges left to right.
+Use none only in the secondary field. The two roles must differ.
+Build each key as scope-series-NN. Validate all records before filtering.
+On a duplicate key, invalid field or mixed layout, stop and identify the line.
+Ask for missing context or unknown vocabulary. Never infer a provider or UID.
+</code></pre>
+<h2 id="same-inventory,-different-layouts">Same inventory, different layouts</h2>
+<p>Each example below has the same six logical records as the request above. Keep the header when copying. One number per line is a special case of the four-field layout.</p>
+<h3 id="group-by-series">Group by series</h3>
+<pre><code class="language-text">lab dev vm
+caelis
+compute education 01-03,07
+education compute 04
+thalor
+storage none 01
+</code></pre>
+<h3 id="group-by-role-pair">Group by role pair</h3>
+<pre><code class="language-text">lab dev vm
+compute education
+caelis 01-03,07
+education compute
+caelis 04
+storage none
+thalor 01
+</code></pre>
+<h3 id="restore-display-names">Restore display names</h3>
+<p>Map each role word to its AXIOMA code. Drop <code>none</code>. Preserve the context as a separate line. The result below is a list of names, not a packet body.</p>
+<pre><code class="language-text">lab dev vm
+caelis-or-sy-01
+caelis-or-sy-02
+caelis-or-sy-03
+caelis-or-sy-07
+caelis-sy-or-04
+thalor-va-01
+</code></pre>
+<h2 id="before-using-the-result">Before using the result</h2>
+<ul>
+<li>Match returned keys against the source inventory. Check the original environment and kind separately. Neither field appears in the key.</li>
+<li>Keep each source registry separate. Two sources can issue the same logical key.</li>
+<li>For a simple exact filter, use the inventory&#39;s native search if available. Send only the fields needed for interpretation.</li>
+<li>Compare complete prompts, including extra instructions. A short list may be cheaper in plain words.</li>
+</ul>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/en/ai.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">Feedback ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

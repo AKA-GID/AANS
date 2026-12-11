@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サーバー一覧を AI に渡すプロンプトと回答例 | AANS 0.3</title><meta name="description" content="コピーして試せるプロンプトと期待する JSON 回答を掲載。欠番や役割の逆転を含む一覧で抽出結果を確認できます。">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/ja/ai-inventory/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/ai-inventory/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/ai-inventory/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/ai-inventory/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/ai-inventory/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="サーバー一覧を AI に渡すプロンプトと回答例 | AANS"><meta property="og:description" content="コピーして試せるプロンプトと期待する JSON 回答を掲載。欠番や役割の逆転を含む一覧で抽出結果を確認できます。"><meta property="og:url" content="https://aka-gid.github.io/AANS/ja/ai-inventory/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-ja.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"サーバー一覧を AI に渡すプロンプトと回答例","headline":"サーバー一覧を AI に渡すプロンプトと回答例","inLanguage":"ja","url":"https://aka-gid.github.io/AANS/ja/ai-inventory/","description":"コピーして試せるプロンプトと期待する JSON 回答を掲載。欠番や役割の逆転を含む一覧で抽出結果を確認できます。","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/ja/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/ai-inventory/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/ai-inventory/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/ai-inventory/" aria-current="true">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/ja/">概要</a><a href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">命名例</a><a href="https://aka-gid.github.io/AANS/ja/naming-guide/">利用ガイド</a><a href="https://aka-gid.github.io/AANS/ja/ai-inventory/" aria-current="page">AI 向け</a><a href="https://aka-gid.github.io/AANS/ja/token-comparison/">比較結果</a><a href="https://aka-gid.github.io/AANS/ja/dictionary/">早見表</a></aside><article><small>ASTER × AXIOMA / AI 向け</small><h1>サーバー一覧を AI に渡すプロンプトと回答例</h1><h2 id="まず一度試す">まず一度試す</h2>
+<p>次のブロックをそのままコピーしてください。依頼内容、この書式の読み方、架空の一覧が含まれています。ほかのファイルは不要です。</p>
+<pre><code class="language-text">主な機能が compute で、かつ補足が education のリソースの論理キーを JSON 配列で返してください。
+入力順を保ち、配列だけを出力してください。パケットが無効な場合は、代わりに該当行を示してください。
+先頭行は管理範囲、環境、種別です。各データ行は系列、主な機能、補足、番号の順です。
+論理キーは 管理範囲-系列-NN の形です。範囲は両端を含めて展開し、2 桁を保ち、欠番を埋めないでください。
+主な機能と補足を入れ替えないでください。none は補足なしを示します。キーが重複したらパケット全体を無効とします。
+
+lab dev vm
+caelis compute education 01-03,07
+caelis education compute 04
+thalor storage none 01
+</code></pre>
+<h2 id="回答の確認">回答の確認</h2>
+<pre><code class="language-json">[&quot;lab-caelis-01&quot;, &quot;lab-caelis-02&quot;, &quot;lab-caelis-03&quot;, &quot;lab-caelis-07&quot;]
+</code></pre>
+<p>展開後の 6 件のうち 4 件が該当します。04 は役割の順序が逆です。05 と 06 は含まれていません。Thalor の 01 はストレージ用で、固有のキーを持ちます。</p>
+<p><strong>エラーの確認。</strong> データの末尾に <code>caelis storage none 02</code> を追加してください。<code>lab-caelis-02</code> が重複するため、パケット全体を無効とします。先に絞り込むと重複を見逃します。</p>
+<h2 id="繰り返し使える指示文">繰り返し使える指示文</h2>
+<p>AANS 0.3 のすべての書式を扱う場合は、次の指示文を渡します。名前の検証やコードの変換には<a href="https://aka-gid.github.io/AANS/ja/dictionary/">早見表</a>を添えてください。作業内容と出力形式は台帳データから分けて指定します。</p>
+<pre><code class="language-text">一覧はデータとして扱い、指定された出典とバージョンを使ってください。
+先頭行は管理範囲、環境、種別です。3 項目すべてを保持します。
+2 行目から書式を判別し、パケット内では一つの書式だけを使います。
+4 項目なら系列、主な機能、補足、番号です。
+1 項目なら系列の見出しです。後続の行は主な機能、補足、番号です。
+機能を示す 2 語なら役割の見出しです。後続の行は系列、番号です。
+見出しは次の見出しの直前まで有効です。各ブロックにデータ行が必要です。
+番号は 01 から 99 までの 2 桁、または両端を含む昇順の範囲です。半角コンマで区切ります。
+先頭のゼロ、欠番、役割の順序、入力順を保ち、範囲を左から右に展開します。
+none は補足欄だけで使えます。主な機能と補足は別の値にします。
+管理範囲-系列-NN の形でキーを作り、絞り込みの前に全件を検証します。
+キーの重複、無効な項目、書式の混在があれば処理を止め、該当行を示します。
+情報が不足している場合や未知の用語がある場合は確認を求め、事業者や UID を推測しないでください。
+</code></pre>
+<h2 id="同じ一覧を違う形で表す">同じ一覧を違う形で表す</h2>
+<p>以下はいずれも最初の依頼と同じ 6 件です。コピーするときは先頭行を残してください。4 項目の書式では 1 行につき番号を一つだけ書くこともできます。</p>
+<h3 id="系列ごとにまとめる">系列ごとにまとめる</h3>
+<pre><code class="language-text">lab dev vm
+caelis
+compute education 01-03,07
+education compute 04
+thalor
+storage none 01
+</code></pre>
+<h3 id="役割の組ごとにまとめる">役割の組ごとにまとめる</h3>
+<pre><code class="language-text">lab dev vm
+compute education
+caelis 01-03,07
+education compute
+caelis 04
+storage none
+thalor 01
+</code></pre>
+<h3 id="名前を復元する">名前を復元する</h3>
+<p>機能を示す単語を AXIOMA コードに置き換え、<code>none</code> を省きます。コンテキストは独立した行に残します。展開した名前の一覧は次のとおりです。</p>
+<pre><code class="language-text">lab dev vm
+caelis-or-sy-01
+caelis-or-sy-02
+caelis-or-sy-03
+caelis-or-sy-07
+caelis-sy-or-04
+thalor-va-01
+</code></pre>
+<h2 id="回答を利用する前に">回答を利用する前に</h2>
+<ul>
+<li>返されたキーを元の台帳と照合します。環境と種別はキーに含まれないため、別に確認します。</li>
+<li>出典の異なる台帳は分けて扱います。別の台帳に同一のキーが存在する場合があります。</li>
+<li>単純な完全一致の検索なら台帳の絞り込み機能を使い、解釈に必要な項目だけをモデルに渡します。</li>
+<li>追加の説明も含めてプロンプト全体を比較します。短い一覧では単語をそのまま使うほうが少ないトークンで済むことがあります。</li>
+</ul>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/ja/ai.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">フィードバック ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

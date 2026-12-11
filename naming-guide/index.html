@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to name virtual machines and track replacements | AANS 0.3</title><meta name="description" content="Assign a series, choose primary and secondary roles, prevent duplicate numbers and keep track of platform UIDs as machines change.">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/naming-guide/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/naming-guide/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/naming-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/naming-guide/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/naming-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to name virtual machines and track replacements | AANS"><meta property="og:description" content="Assign a series, choose primary and secondary roles, prevent duplicate numbers and keep track of platform UIDs as machines change."><meta property="og:url" content="https://aka-gid.github.io/AANS/naming-guide/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"How to name virtual machines and track replacements","headline":"How to name virtual machines and track replacements","inLanguage":"en","url":"https://aka-gid.github.io/AANS/naming-guide/","description":"Assign a series, choose primary and secondary roles, prevent duplicate numbers and keep track of platform UIDs as machines change.","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/naming-guide/" aria-current="true">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/naming-guide/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/naming-guide/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/">Overview</a><a href="https://aka-gid.github.io/AANS/server-naming-examples/">Examples</a><a href="https://aka-gid.github.io/AANS/naming-guide/" aria-current="page">Naming guide</a><a href="https://aka-gid.github.io/AANS/ai-inventory/">AI guide</a><a href="https://aka-gid.github.io/AANS/token-comparison/">Benchmarks</a><a href="https://aka-gid.github.io/AANS/dictionary/">Dictionary</a></aside><article><small>ASTER × AXIOMA / Naming guide</small><h1>How to name virtual machines and track replacements</h1><h2 id="start-with-one-lab">Start with one lab</h2>
+<p>Imagine a lab that gives students virtual machines for exercises. It also runs a course platform that can execute examples. Both involve computing and education. The service people rely on determines which role comes first.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Label</th>
+<th>What a user would miss during an outage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Student VM</td>
+<td><code>caelis-or-sy-01</code></td>
+<td>Compute for a class</td>
+</tr>
+<tr>
+<td>Course platform VM</td>
+<td><code>caelis-sy-or-04</code></td>
+<td>The course itself</td>
+</tr>
+<tr>
+<td>VM serving files</td>
+<td><code>thalor-va-01</code></td>
+<td>Access to files</td>
+</tr>
+</tbody></table></div>
+<h3 id="assign-a-name">Assign a name</h3>
+<p>Use <code>series-primary[-secondary]-nn</code>. Brackets mark an optional part. Omit the brackets in actual names.</p>
+<ol>
+<li>Choose a stable scope for the inventory, such as <code>lab</code>. Record the environment and kind separately.</li>
+<li>Select an ASTER series from the <a href="https://aka-gid.github.io/AANS/dictionary/">dictionary</a>. Reuse the series of an existing group when appropriate.</li>
+<li>Pick one primary AXIOMA code. Add a different secondary code only if it helps someone distinguish the resource. If the machine does several unrelated jobs, keep additional details in the inventory.</li>
+<li>Reserve a two-digit number within <strong>scope + series</strong> across all environments, providers and kinds. Check active and retired entries first. One registrar or a database uniqueness constraint prevents concurrent allocations.</li>
+<li>Record the label, logical key, native name and provider&#39;s instance ID together. Keep the original name if the platform requires it.</li>
+</ol>
+<p>Do not reissue retired numbers. At 99, allocate a new scope for new resources. If that happens regularly, prefer a catalog with a larger identifier space.</p>
+<h3 id="make-hard-choices-explicit">Make hard choices explicit</h3>
+<p>For a GPU lab, ask who consumes the service. A VM rented to students for coursework can be <code>or-sy</code>. A compute pool dedicated to model workloads can be <code>or-ae</code>. A model inference service can use <code>ae</code> alone. Record audience, hardware and workload as separate attributes if all three matter.</p>
+<h2 id="preserve-identity-across-changes">Preserve identity across changes</h2>
+<p>A label describes the current service. The logical key <code>scope-series-nn</code> survives a role change. The platform UID identifies a particular instance when the source guarantees that property.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Logical key</th>
+<th>Label</th>
+<th>Platform UID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Registered</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-sy-01</code></td>
+<td><code>u17</code></td>
+</tr>
+<tr>
+<td>Assigned to AI workloads</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-ae-01</code></td>
+<td><code>u17</code></td>
+</tr>
+<tr>
+<td>Replaced in place</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-ae-01</code></td>
+<td><code>u42</code></td>
+</tr>
+</tbody></table></div>
+<p>If two independently addressable VMs coexist, assign different keys. When merging inventories, qualify each key with its source. A duplicated key deserves review even when the displayed roles differ.</p>
+<p>For a manual comparison, put the source and scope on the first line. Each subsequent row holds environment, kind, UID, native name and AANS label.</p>
+<pre><code class="language-text">cluster1 lab
+dev vm u17 vm-lab-01 caelis-or-sy-01
+prod vm u22 vm-prod-02 caelis-or-ae-02
+</code></pre>
+<p>Compare snapshots only within the same source and scope. Stop on duplicate keys, duplicate UIDs or a UID moving to a different key. Investigate missing rows before inferring deletion. Keep a history of label changes so earlier reports remain searchable.</p>
+<h2 id="hand-a-list-to-an-assistant">Hand a list to an assistant</h2>
+<p>Take the inventory at a single point in time. Keep one source, scope, environment and kind per packet. Strip private notes and unnecessary identifiers. A compact packet preserves the selected fields only. Keep the original inventory for reconciliation.</p>
+<pre><code class="language-text">lab dev vm
+caelis compute education 01-03,07
+caelis education compute 04
+thalor storage none 01
+</code></pre>
+<p>This packet has six records. The two instances numbered 01 belong to different series. For an exact lookup, filter by the primary and secondary fields. Searching for the characters <code>or</code> also matches <code>thalor</code>.</p>
+<p>If row order matters, keep it and check the expanded sequence. Otherwise compare the set of keys <strong>and their roles</strong> after expansion. A matching count alone can hide a substituted ID. See the <a href="https://aka-gid.github.io/AANS/ai-inventory/#answer-check">worked example</a>.</p>
+<h2 id="token-costs">Token costs</h2>
+<p>A small trial used 101 fictional resources in six packets. Each packet had the header <code>lab dev vm</code>. The table shows total input tokens measured with tiktoken 0.14.0, excluding the question, message wrapper and answer. Reordering was allowed.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Representation</th>
+<th align="right">o200k_base</th>
+<th align="right">cl100k_base</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One full-word name per line</td>
+<td align="right">819</td>
+<td align="right">843</td>
+</tr>
+<tr>
+<td>Table grouped by series with ranges</td>
+<td align="right">373</td>
+<td align="right">376</td>
+</tr>
+<tr>
+<td>Shortest valid AANS layout for each packet</td>
+<td align="right">359</td>
+<td align="right">362</td>
+</tr>
+<tr>
+<td>Same AANS packets with a Russian instruction sent six times</td>
+<td align="right">887</td>
+<td align="right">1,220</td>
+</tr>
+</tbody></table></div>
+<p>Most savings came from grouping. AANS saved just 14 tokens relative to the grouped table in either encoding. The last row charges only AANS for an extra instruction of 88 or 143 tokens per packet. It illustrates the cost of teaching a format. The prompt in the AI guide is a separate example.</p>
+<p>For your own trial, compare the exact input you would send, verify returned keys and measure time to a correct answer. These counts do not establish lower latency, fewer human errors or better model accuracy.</p>
+<h2 id="pilot-checklist">Pilot checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Two people independently classified the same resources and resolved disagreements.</li>
+<li><input disabled="" type="checkbox"> No key collisions, duplicate UIDs or missing numbers appeared during transfer.</li>
+<li><input disabled="" type="checkbox"> The recipient passed the <a href="https://aka-gid.github.io/AANS/ai-inventory/#answer-check">answer check</a> including gaps and reversed roles.</li>
+<li><input disabled="" type="checkbox"> The full request justifies the extra format instructions for this task.</li>
+</ul>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/en/people.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">Feedback ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

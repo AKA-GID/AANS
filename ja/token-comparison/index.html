@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AANS・TOON・JSON の入力トークン数を比較 | AANS 0.3</title><meta name="description" content="6 件の台帳、101 台の架空のリソースを使って 7 つの書式を比較。グループ化の効果と説明文の負担を検証します。">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/ja/token-comparison/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/token-comparison/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/token-comparison/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/token-comparison/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/token-comparison/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AANS・TOON・JSON の入力トークン数を比較 | AANS"><meta property="og:description" content="6 件の台帳、101 台の架空のリソースを使って 7 つの書式を比較。グループ化の効果と説明文の負担を検証します。"><meta property="og:url" content="https://aka-gid.github.io/AANS/ja/token-comparison/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-ja.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"AANS・TOON・JSON の入力トークン数を比較","headline":"AANS・TOON・JSON の入力トークン数を比較","inLanguage":"ja","url":"https://aka-gid.github.io/AANS/ja/token-comparison/","description":"6 件の台帳、101 台の架空のリソースを使って 7 つの書式を比較。グループ化の効果と説明文の負担を検証します。","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/ja/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/token-comparison/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/token-comparison/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/token-comparison/" aria-current="true">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/ja/">概要</a><a href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">命名例</a><a href="https://aka-gid.github.io/AANS/ja/naming-guide/">利用ガイド</a><a href="https://aka-gid.github.io/AANS/ja/ai-inventory/">AI 向け</a><a href="https://aka-gid.github.io/AANS/ja/token-comparison/" aria-current="page">比較結果</a><a href="https://aka-gid.github.io/AANS/ja/dictionary/">早見表</a></aside><article><small>ASTER × AXIOMA / 比較結果</small><h1>AANS・TOON・JSON の入力トークン数を比較</h1><p><strong>同じ役割が繰り返される一覧を頻繁に共有する場合に試す価値があります。</strong> 共通の役割を見出しにまとめ、その下に系列を並べます。すでにグループ化した表を使っているチームでは、トークンの差だけで運用を変える利点は小さくなります。既存の名前と ID は維持できます。</p>
+<h2 id="6-件の台帳、架空のリソース-101-件">6 件の台帳、架空のリソース 101 件</h2>
+<p>入力トークン数が少ないほど効率的です。受け手が全書式を理解し、並べ替えが可能な条件です。各台帳にヘッダー <code>lab dev vm</code> を 1 行含めました。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>書式</th>
+<th align="right">o200k_base</th>
+<th align="right">cl100k_base</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>単語で表した名前</td>
+<td align="right">819</td>
+<td align="right">843</td>
+</tr>
+<tr>
+<td>JSON オブジェクト</td>
+<td align="right">1761</td>
+<td align="right">1778</td>
+</tr>
+<tr>
+<td>TOON オブジェクト</td>
+<td align="right">1143</td>
+<td align="right">1151</td>
+</tr>
+<tr>
+<td>TOON 文字列</td>
+<td align="right">735</td>
+<td align="right">752</td>
+</tr>
+<tr>
+<td>グループ化した TOON</td>
+<td align="right">397</td>
+<td align="right">398</td>
+</tr>
+<tr>
+<td>系列別の表</td>
+<td align="right">373</td>
+<td align="right">376</td>
+</tr>
+<tr>
+<td>AANS</td>
+<td align="right">359</td>
+<td align="right">362</td>
+</tr>
+</tbody></table></div>
+<p>空白を省いた JSON オブジェクト配列に比べ、両方のエンコーディングで 79.6% 削減できました。グループ化した TOON に比べると 9.6% と 9.0%、系列別の表に比べると 3.8% と 3.7% の削減です。効果の大部分はグループ化によるものです。</p>
+<h2 id="条件ごとの違い">条件ごとの違い</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th align="right">台数</th>
+<th align="right">JSON オブジェクト</th>
+<th align="right">グループ化した TOON</th>
+<th align="right">系列別の表</th>
+<th align="right">AANS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPU マシン 1 台</td>
+<td align="right">1</td>
+<td align="right">24</td>
+<td align="right">14</td>
+<td align="right">11</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>各系列 1 台</td>
+<td align="right">6</td>
+<td align="right">109</td>
+<td align="right">54</td>
+<td align="right">50</td>
+<td align="right">44</td>
+</tr>
+<tr>
+<td>役割の逆転</td>
+<td align="right">8</td>
+<td align="right">143</td>
+<td align="right">32</td>
+<td align="right">28</td>
+<td align="right">28</td>
+</tr>
+<tr>
+<td>系列が混在</td>
+<td align="right">48</td>
+<td align="right">823</td>
+<td align="right">127</td>
+<td align="right">122</td>
+<td align="right">116</td>
+</tr>
+<tr>
+<td>複数の役割</td>
+<td align="right">24</td>
+<td align="right">417</td>
+<td align="right">132</td>
+<td align="right">129</td>
+<td align="right">129</td>
+</tr>
+<tr>
+<td>欠番のあるアーカイブ</td>
+<td align="right">14</td>
+<td align="right">245</td>
+<td align="right">38</td>
+<td align="right">33</td>
+<td align="right">32</td>
+</tr>
+</tbody></table></div>
+<p><code>o200k_base</code> では、4 件で AANS のほうが少なく、2 件で同数でした。系列別の表も AANS の候補に含むため、それが最短なら同数になります。48 台の元の順序を維持すると、AANS は 116 から 331 トークンに増えます。上記のグループ化した表と TOON では並べ替えが可能です。</p>
+<h2 id="効果が出やすい例を再現する">効果が出やすい例を再現する</h2>
+<p>同じ役割を持つ 60 台を使った別の例です。上記の合計には含みません。</p>
+<pre><code class="language-text">lab dev vm
+compute education
+aster 01-10
+caelis 01-10
+nerion 01-10
+oryx 01-10
+thalor 01-10
+veyra 01-10
+</code></pre>
+<p><strong>この例では系列別の表に比べて 24.2%、グループ化した TOON に比べて 28.8% のトークンを削減できました。</strong></p>
+<p><code>o200k_base</code> では上のパケットが 47 トークン、系列別の表が 62 トークンです。表を再現するには先頭行を残し、各系列を 1 行ずつ書き、そのたびに次の行に <code>compute education 01-10</code> を書きます。同じヘッダーを付け、表の各行を TOON の文字列配列にすると 66 トークンです。手作業でも役割別にまとめれば同じ効果が得られます。</p>
+<h2 id="導入を見送ってよい場合">導入を見送ってよい場合</h2>
+<p>独立した 6 回の依頼で AANS にだけ毎回ロシア語の説明を添えると、合計は 887 と 1,220 トークンに増えました。表は 373 と 376 のままです。説明のコストは毎回 88 または 143 トークンです。一度だけの検索なら、まず台帳のフィルターを試してください。入れ子のデータや辞書にない項目には汎用形式が適しています。</p>
+<h2 id="測定方法とツール">測定方法とツール</h2>
+<p>先頭行と本文をまとめて計測し、行の区切りには LF を使い、末尾に改行を付けていません。質問、メッセージの外枠、回答は除きました。オブジェクト配列の各要素は下記の 4 つの文字列項目を持ちます。グループ化した TOON は系列別の表の各行を符号化します。AANS は台帳ごとに復元できる最短の形式を選びます。</p>
+<p><code>series</code> · <code>primary</code> · <code>secondary</code> · <code>id</code></p>
+<p><a href="https://github.com/openai/tiktoken">tiktoken</a> 0.14.0 · <a href="https://github.com/toon-format/toon">@toon-format/toon</a> 4.4.0</p>
+<p>ローカルの試作版は名前の検証、一覧の圧縮と復元、スナップショットの比較に対応しています。まず名前の検証機能と CLI を公開する予定です。公開日は未定です。現在のリポジトリには文書のみを掲載しています。応答時間の短縮、モデルの正答率の向上、人為的なミスの削減はまだ実証していません。</p>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/ja/comparison.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">フィードバック ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

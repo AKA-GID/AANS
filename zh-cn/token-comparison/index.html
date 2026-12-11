@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AANS、TOON 和 JSON 的输入 Token 用量对比 | AANS 0.3</title><meta name="description" content="实测六份清单、101 个资源和七种传输格式的输入词元数，分析分组、行顺序和额外提示词的影响。">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/token-comparison/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/token-comparison/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/token-comparison/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/token-comparison/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="AANS、TOON 和 JSON 的输入 Token 用量对比 | AANS"><meta property="og:description" content="实测六份清单、101 个资源和七种传输格式的输入词元数，分析分组、行顺序和额外提示词的影响。"><meta property="og:url" content="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-zh-CN.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"AANS、TOON 和 JSON 的输入 Token 用量对比","headline":"AANS、TOON 和 JSON 的输入 Token 用量对比","inLanguage":"zh-CN","url":"https://aka-gid.github.io/AANS/zh-cn/token-comparison/","description":"实测六份清单、101 个资源和七种传输格式的输入词元数，分析分组、行顺序和额外提示词的影响。","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/zh-cn/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/token-comparison/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/token-comparison/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/" aria-current="true">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/token-comparison/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/zh-cn/">概览</a><a href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/">命名示例</a><a href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">使用指南</a><a href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">AI 助手</a><a href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/" aria-current="page">词元对比</a><a href="https://aka-gid.github.io/AANS/zh-cn/dictionary/">速查表</a></aside><article><small>ASTER × AXIOMA / 词元对比</small><h1>AANS、TOON 和 JSON 的输入 Token 用量对比</h1><p><strong>如果经常共享功能重复的资源清单，可以试用 AANS。</strong> 把共同的功能对放在标题中，在下面列出各系列。如果团队已在使用分组表格，仅凭少量词元节省就改变流程并不划算。可以保留平台原名和 ID。</p>
+<h2 id="六份清单，共-101-个虚构资源">六份清单，共 101 个虚构资源</h2>
+<p>下表统计输入词元数，越少越好。接收方已了解所有格式，允许重排行。每份清单都包含一行 <code>lab dev vm</code>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>格式</th>
+<th align="right">o200k_base</th>
+<th align="right">cl100k_base</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完整名称</td>
+<td align="right">819</td>
+<td align="right">843</td>
+</tr>
+<tr>
+<td>JSON 对象</td>
+<td align="right">1761</td>
+<td align="right">1778</td>
+</tr>
+<tr>
+<td>TOON 对象</td>
+<td align="right">1143</td>
+<td align="right">1151</td>
+</tr>
+<tr>
+<td>TOON 字符串</td>
+<td align="right">735</td>
+<td align="right">752</td>
+</tr>
+<tr>
+<td>分组 TOON</td>
+<td align="right">397</td>
+<td align="right">398</td>
+</tr>
+<tr>
+<td>按系列分组的表格</td>
+<td align="right">373</td>
+<td align="right">376</td>
+</tr>
+<tr>
+<td>AANS</td>
+<td align="right">359</td>
+<td align="right">362</td>
+</tr>
+</tbody></table></div>
+<p>与紧凑的 JSON 对象数组相比，两种编码均节省 79.6%。与分组 TOON 相比分别节省 9.6% 和 9.0%，与按系列分组的表格相比分别节省 3.8% 和 3.7%。大部分收益来自分组本身。</p>
+<h2 id="不同场景的差距">不同场景的差距</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th align="right">数量</th>
+<th align="right">JSON 对象</th>
+<th align="right">分组 TOON</th>
+<th align="right">按系列分组的表格</th>
+<th align="right">AANS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单台 GPU 机器</td>
+<td align="right">1</td>
+<td align="right">24</td>
+<td align="right">14</td>
+<td align="right">11</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>每系列一台</td>
+<td align="right">6</td>
+<td align="right">109</td>
+<td align="right">54</td>
+<td align="right">50</td>
+<td align="right">44</td>
+</tr>
+<tr>
+<td>主次功能互换</td>
+<td align="right">8</td>
+<td align="right">143</td>
+<td align="right">32</td>
+<td align="right">28</td>
+<td align="right">28</td>
+</tr>
+<tr>
+<td>系列交错排列</td>
+<td align="right">48</td>
+<td align="right">823</td>
+<td align="right">127</td>
+<td align="right">122</td>
+<td align="right">116</td>
+</tr>
+<tr>
+<td>多种功能</td>
+<td align="right">24</td>
+<td align="right">417</td>
+<td align="right">132</td>
+<td align="right">129</td>
+<td align="right">129</td>
+</tr>
+<tr>
+<td>有缺号的归档清单</td>
+<td align="right">14</td>
+<td align="right">245</td>
+<td align="right">38</td>
+<td align="right">33</td>
+<td align="right">32</td>
+</tr>
+</tbody></table></div>
+<p>在 <code>o200k_base</code> 下，AANS 在四个场景中优于表格，两个场景持平。表格本身也是 AANS 的候选格式，因此表格最短时会出现平局。如果 48 台机器必须保持原始顺序，AANS 会从 116 个词元增加到 331 个。上表中的分组表格和分组 TOON 允许重排记录。</p>
+<h2 id="可以自行验证的优势场景">可以自行验证的优势场景</h2>
+<p>以下是另一个例子。60 台机器的功能对完全相同，数据未计入上述总数。</p>
+<pre><code class="language-text">lab dev vm
+compute education
+aster 01-10
+caelis 01-10
+nerion 01-10
+oryx 01-10
+thalor 01-10
+veyra 01-10
+</code></pre>
+<p><strong>在这个例子中，AANS 比按系列分组的表格节省 24.2% 的词元，比分组 TOON 节省 28.8%。</strong></p>
+<p>使用 <code>o200k_base</code> 时，此数据包占 47 个词元，按系列分组的表格占 62 个。要还原表格，保留首行，然后每个系列单独写一行，在其下一行重复写入 <code>compute education 01-10</code>。保留相同首行并将表格主体各行编码为 TOON 字符串数组，共需 66 个词元。手工按功能分组也能达到 AANS 在此例中的效果。</p>
+<h2 id="何时可以不用-aans">何时可以不用 AANS</h2>
+<p>六次独立请求中，如果仅 AANS 每次需要额外附上俄语说明，总数会增至 887 和 1,220 个词元。表格仍为 373 和 376。每次说明消耗 88 或 143 个词元。一次性精确查询可以先尝试直接筛选。嵌套数据和超出词表的字段适合使用通用格式。</p>
+<h2 id="测量方法与工具">测量方法与工具</h2>
+<p>首行和正文合并计数，用 LF 分行，末尾不加换行符。不计问题、消息封装和回答。对象数组使用下列四个字符串字段。分组 TOON 对按系列分组后的表格行进行编码。AANS 为每份清单选择最短的可还原格式。</p>
+<p><code>series</code> · <code>primary</code> · <code>secondary</code> · <code>id</code></p>
+<p><a href="https://github.com/openai/tiktoken">tiktoken</a> 0.14.0 · <a href="https://github.com/toon-format/toon">@toon-format/toon</a> 4.4.0</p>
+<p>本地原型支持名称校验、清单打包与还原、快照比对。首批计划公开名称校验器和命令行工具，发布日期尚未确定。仓库目前只提供文档。尚未证明 AANS 能加快响应、提高模型准确率或减少人为错误。</p>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/zh-CN/comparison.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">问题反馈 ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

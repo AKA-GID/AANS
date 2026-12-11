@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Имена серверов для разработки и продакшена | AANS 0.3</title><meta name="description" content="Два сервера одного курса. Как обозначить среду в заявке, выбрать постоянный ключ и отправить список ИИ.">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/ru/server-naming-examples/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/server-naming-examples/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/server-naming-examples/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/server-naming-examples/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Имена серверов для разработки и продакшена | AANS"><meta property="og:description" content="Два сервера одного курса. Как обозначить среду в заявке, выбрать постоянный ключ и отправить список ИИ."><meta property="og:url" content="https://aka-gid.github.io/AANS/ru/server-naming-examples/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-ru.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Имена серверов для разработки и продакшена","headline":"Имена серверов для разработки и продакшена","inLanguage":"ru","url":"https://aka-gid.github.io/AANS/ru/server-naming-examples/","description":"Два сервера одного курса. Как обозначить среду в заявке, выбрать постоянный ключ и отправить список ИИ.","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/ru/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/server-naming-examples/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/server-naming-examples/" aria-current="true">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/ru/">Обзор</a><a href="https://aka-gid.github.io/AANS/ru/server-naming-examples/" aria-current="page">Примеры</a><a href="https://aka-gid.github.io/AANS/ru/naming-guide/">Именование</a><a href="https://aka-gid.github.io/AANS/ru/ai-inventory/">Для ИИ</a><a href="https://aka-gid.github.io/AANS/ru/token-comparison/">Замеры</a><a href="https://aka-gid.github.io/AANS/ru/dictionary/">Словарь</a></aside><article><small>ASTER × AXIOMA / Примеры</small><h1>Имена серверов для разработки и продакшена</h1><p>У команды две виртуальные машины одного курса. На первой проверяют изменения, на второй работают студенты. В заявке «учебная машина» может означать любую из них. Начните с нескольких колонок в текущем реестре.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Имя хоста</th>
+<th>Среда</th>
+<th>Подпись AANS</th>
+<th>Ключ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>course-dev-01</code></td>
+<td><code>dev</code></td>
+<td><code>caelis-sy-or-01</code></td>
+<td><code>lab-caelis-01</code></td>
+</tr>
+<tr>
+<td><code>course-prod-01</code></td>
+<td><code>prod</code></td>
+<td><code>caelis-sy-or-02</code></td>
+<td><code>lab-caelis-02</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="нужно-ли-менять-имена-хостов?">Нужно ли менять имена хостов?</h2>
+<p>Сохраните исходное имя в первом столбце для работы с платформой. Подпись AANS описывает услугу, а постоянный ключ связывает записи в истории. В заявке укажите источник, среду и ключ, например <code>campus1 / prod / lab-caelis-02</code>.</p>
+<h2 id="можно-ли-дать-обеим-машинам-номер-01?">Можно ли дать обеим машинам номер 01?</h2>
+<p>Только если у них разные пространства или серии. Здесь обе входят в пространство <code>lab</code> и серию <code>caelis</code>. Им нужны разные номера. Сама по себе смена среды не создаёт новый ключ. Для распознавания замены храните UID платформы отдельно.</p>
+<h2 id="как-передать-список-ии?">Как передать список ИИ?</h2>
+<p>Скопируйте пакеты по отдельности. В каждом пакете одно пространство, одна среда и один тип. Источник передайте отдельно. Сохраните порядок функций.</p>
+<pre><code class="language-text">lab dev vm
+caelis education compute 01
+</code></pre>
+<pre><code class="language-text">lab prod vm
+caelis education compute 02
+</code></pre>
+<p>Для проверки попросите назвать ключ машины, на которой работает курс в продакшене. Правильный ответ — <code>lab-caelis-02</code>. Если модель вернула только <code>02</code>, потеряны серия и пространство.</p>
+<h2 id="когда-хватит-обычной-таблицы?">Когда хватит обычной таблицы?</h2>
+<p>Для двух машин таблица может быть удобнее. Попробуйте группировку на большом списке с повторяющимися ролями и сравните размер полного запроса с таблицей.</p>
+<p><a href="https://aka-gid.github.io/AANS/ru/token-comparison/">Сравнение расхода токенов</a> · <a href="https://aka-gid.github.io/AANS/ru/naming-guide/">Руководство</a></p>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/ru/examples.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">Обратная связь ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

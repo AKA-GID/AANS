@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サーバーの命名規則とホスト名の付け方 | AANS 0.3</title><meta name="description" content="既存のホスト名を維持しながらサーバーや仮想マシンを命名する方法。構成管理台帳の例、役割コード、AI に渡す一覧を紹介します。">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/ja/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="サーバーの命名規則とホスト名の付け方 | AANS"><meta property="og:description" content="既存のホスト名を維持しながらサーバーや仮想マシンを命名する方法。構成管理台帳の例、役割コード、AI に渡す一覧を紹介します。"><meta property="og:url" content="https://aka-gid.github.io/AANS/ja/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-ja.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"サーバーの命名規則とホスト名の付け方","headline":"サーバーの命名規則とホスト名の付け方","inLanguage":"ja","url":"https://aka-gid.github.io/AANS/ja/","description":"既存のホスト名を維持しながらサーバーや仮想マシンを命名する方法。構成管理台帳の例、役割コード、AI に渡す一覧を紹介します。","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/ja/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/" aria-current="true">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/ja/" aria-current="page">概要</a><a href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">命名例</a><a href="https://aka-gid.github.io/AANS/ja/naming-guide/">利用ガイド</a><a href="https://aka-gid.github.io/AANS/ja/ai-inventory/">AI 向け</a><a href="https://aka-gid.github.io/AANS/ja/token-comparison/">比較結果</a><a href="https://aka-gid.github.io/AANS/ja/dictionary/">早見表</a></aside><article><small>ASTER × AXIOMA / 概要</small><h1>サーバーの命名規則とホスト名の付け方</h1><p>AANS は、サーバーやクラウドリソースの命名規則を決めたいチーム向けのガイドです。既存のホスト名を変えずに、構成管理台帳で仮想マシンの用途を区別し、一覧を AI に渡せます。</p><div class="sample"><span><b>caelis</b>系列</span><span><b>or</b>主な機能</span><span><b>sy</b>補足</span><span><b>07</b>番号</span></div>
+<p><a href="https://aka-gid.github.io/AANS/ja/server-naming-examples/">開発環境と本番環境のサーバー命名例</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><a href="https://aka-gid.github.io/AANS/ja/naming-guide/">利用ガイド →</a></th>
+<th><a href="https://aka-gid.github.io/AANS/ja/ai-inventory/">AI 向けガイド →</a></th>
+<th><a href="https://aka-gid.github.io/AANS/ja/dictionary/">早見表 →</a></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命名と変更履歴の管理</td>
+<td>プロンプトと回答の確認</td>
+<td>系列、機能、コンテキストの一覧</td>
+</tr>
+</tbody></table></div>
+<h2 id="名前の読み方">名前の読み方</h2>
+<p><code>caelis-or-sy-07</code> は Caelis 系列の 07 番で、授業用の計算環境を提供するマシンです。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>caelis</code></th>
+<th><code>or</code></th>
+<th><code>sy</code></th>
+<th><code>07</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ASTER 系列</td>
+<td>主な機能</td>
+<td>任意の補足</td>
+<td>インスタンス番号</td>
+</tr>
+</tbody></table></div>
+<p><strong>順序にも意味があります。</strong> 学生が計算演習に使う仮想マシンには <code>or-sy</code> を付けます。計算環境を組み込んだ授業用プラットフォームには <code>sy-or</code> を付けます。利用者が最も必要とする機能を先に置きます。</p>
+<h2 id="一覧の共有">一覧の共有</h2>
+<p>同じ開発環境にある仮想マシン 4 台を 2 行で表せます。</p>
+<pre><code class="language-text">lab dev vm
+caelis compute education 01-03,07
+</code></pre>
+<p>先頭行は管理範囲、環境、リソース種別を示します。次の行を展開すると <strong>01、02、03、07</strong> になります。欠番は埋めません。機能を単語で示すため、初めて読む人もコードを覚えずに内容を確認できます。</p>
+<p>最後のマシンの論理キーは <code>lab-caelis-07</code> です。役割が変わってもこのキーを保ちます。マシンの交換を識別するため、プラットフォームのインスタンス ID も別に記録します。</p>
+<h2 id="利用に向く場面">利用に向く場面</h2>
+<p>教育用の実習環境、自宅の検証環境、同じ役割の機器が多い小規模な台帳で試せます。実際の操作には引き続きプラットフォームの ID とラベルを使ってください。一度きりの質問では、説明文まで含めると通常の表のほうが少ないトークンで済む場合があります。</p>
+<p>このリポジトリにはガイドのみを掲載しています。例はすべて架空です。インストールは不要です。</p>
+<p><strong>効果が出る条件。</strong> 同じ役割が繰り返される 48 台の一覧では、AANS は 116 トークン、グループ化した TOON は 127、グループ化した表は 122 でした。受け手が書式を理解し、並べ替えが可能な場合の値です（<code>o200k_base</code>）。元の順序を維持すると AANS は 331 トークンでした。</p>
+<p><strong>ツールの予定。</strong> 命名チェック機能と一覧を圧縮・復元する CLI を最初に公開する予定です。ローカルで動く試作版があり、公開日は未定です。</p>
+<p><a href="https://aka-gid.github.io/AANS/ja/token-comparison/">比較結果とツールの予定</a></p>
+<p><a href="https://aka-gid.github.io/AANS/ja/ai-inventory/#%E5%9B%9E%E7%AD%94%E3%81%AE%E7%A2%BA%E8%AA%8D">AI の回答を確認</a> · <a href="https://github.com/AKA-GID/AANS/issues">わかりにくい例を報告</a></p>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/README.ja.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">フィードバック ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

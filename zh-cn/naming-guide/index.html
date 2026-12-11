@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虚拟机命名规则与服务器资产台账管理 | AANS 0.3</title><meta name="description" content="从实验室实例出发，选择系列、功能和编号，避免重复分配，并用平台 UID 识别服务器替换。">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/naming-guide/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/naming-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/naming-guide/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/naming-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="虚拟机命名规则与服务器资产台账管理 | AANS"><meta property="og:description" content="从实验室实例出发，选择系列、功能和编号，避免重复分配，并用平台 UID 识别服务器替换。"><meta property="og:url" content="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-zh-CN.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"虚拟机命名规则与服务器资产台账管理","headline":"虚拟机命名规则与服务器资产台账管理","inLanguage":"zh-CN","url":"https://aka-gid.github.io/AANS/zh-cn/naming-guide/","description":"从实验室实例出发，选择系列、功能和编号，避免重复分配，并用平台 UID 识别服务器替换。","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/zh-cn/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/naming-guide/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/naming-guide/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/" aria-current="true">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/naming-guide/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/zh-cn/">概览</a><a href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/">命名示例</a><a href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/" aria-current="page">使用指南</a><a href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">AI 助手</a><a href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">词元对比</a><a href="https://aka-gid.github.io/AANS/zh-cn/dictionary/">速查表</a></aside><article><small>ASTER × AXIOMA / 使用指南</small><h1>虚拟机命名规则与服务器资产台账管理</h1><h2 id="从一个实验室开始">从一个实验室开始</h2>
+<p>实验室给学生分配练习用的虚拟机，另有一台机器运行支持执行示例的课程平台。两者都涉及教育与计算。判断主要功能时，可以问用户，机器停机后他们会失去哪项服务。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>名称</th>
+<th>停机后受影响的服务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>学生虚拟机</td>
+<td><code>caelis-or-sy-01</code></td>
+<td>课堂计算环境</td>
+</tr>
+<tr>
+<td>课程平台虚拟机</td>
+<td><code>caelis-sy-or-04</code></td>
+<td>课程本身</td>
+</tr>
+<tr>
+<td>文件服务器</td>
+<td><code>thalor-va-01</code></td>
+<td>文件访问</td>
+</tr>
+</tbody></table></div>
+<h3 id="分配名称">分配名称</h3>
+<p>使用 <code>series-primary[-secondary]-nn</code>。方括号表示可选部分，实际名称中省略括号。</p>
+<ol>
+<li>选择稳定的命名空间，例如 <code>lab</code>。单独记录环境和资源类型。</li>
+<li>从<a href="https://aka-gid.github.io/AANS/zh-cn/dictionary/">速查表</a>中选择 ASTER 系列。新成员通常可沿用所在组的系列。</li>
+<li>选择一个主要功能代码。只有在有助于区分资源时，才添加另一个不同的代码。其余功能记入台账。</li>
+<li>在<strong>命名空间与系列的组合</strong>内统一分配两位数编号。不同环境、服务商和资源类型共用编号池。检查在用和已退役的记录。指定一人分配编号，或利用数据库唯一约束防止并发冲突。</li>
+<li>一并记录 AANS 名称、逻辑键、平台原名和实例 ID。保留平台要求的名称。</li>
+</ol>
+<p>已退役的编号不再分配。用完 99 个编号后，为新资源另设命名空间。如果经常用尽编号，建议采用容量更大的标识体系。</p>
+<h3 id="难以分类时">难以分类时</h3>
+<p>先弄清 GPU 机器的用户和用途。学生做练习用的虚拟机可用 <code>or-sy</code>，专门处理模型任务的算力池可用 <code>or-ae</code>，模型推理服务可单用 <code>ae</code>。如果用户群、硬件和工作负载都很重要，分别设字段记录。</p>
+<h2 id="追踪变更">追踪变更</h2>
+<p>名称描述当前服务。功能变化时保留逻辑键 <code>scope-series-nn</code>。如果平台保证 UID 在实例生命周期内稳定且唯一，就可以用它区分具体实例。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>逻辑键</th>
+<th>名称</th>
+<th>平台 UID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>登记</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-sy-01</code></td>
+<td><code>u17</code></td>
+</tr>
+<tr>
+<td>改为处理 AI 任务</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-ae-01</code></td>
+<td><code>u17</code></td>
+</tr>
+<tr>
+<td>原位替换</td>
+<td><code>lab-caelis-01</code></td>
+<td><code>caelis-or-ae-01</code></td>
+<td><code>u42</code></td>
+</tr>
+</tbody></table></div>
+<p>如果两台虚拟机同时存在且能独立访问，则分配不同的键。合并台账时为每个键标明来源。即使角色不同，键冲突也需要核查。</p>
+<p>手工比对快照时，首行填写来源和命名空间。其后每行依次填写环境、类型、UID、平台原名和 AANS 名称。</p>
+<pre><code class="language-text">cluster1 lab
+dev vm u17 vm-lab-01 caelis-or-sy-01
+prod vm u22 vm-prod-02 caelis-or-ae-02
+</code></pre>
+<p>仅比较来源和命名空间都相同的快照。遇到键重复、UID 重复或同一 UID 换了键时停止核对。先调查缺失记录，再判断机器是否已删除。保留名称变更历史以便检索旧工单。</p>
+<h2 id="把清单交给-ai">把清单交给 AI</h2>
+<p>取同一时刻的快照。每个数据包只对应一个来源、命名空间、环境和资源类型。删除私人备注及不必要的标识符。数据包只保留选定字段，请保存原始清单以便核对。</p>
+<pre><code class="language-text">lab dev vm
+caelis compute education 01-03,07
+caelis education compute 04
+thalor storage none 01
+</code></pre>
+<p>这里共六条记录。两个 01 属于不同系列。精确查询时分别筛选主次功能字段。仅搜索字符 <code>or</code> 也会命中 <code>thalor</code>。</p>
+<p>如果顺序重要，请保留原始顺序并核对展开后的序列。否则比较逻辑键及其对应的功能。只核对总数无法发现某个编号被替换。参见<a href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/#%E6%A0%B8%E5%AF%B9%E7%AD%94%E6%A1%88">核对答案</a>。</p>
+<h2 id="试用清单">试用清单</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 两人独立分类同一批资源，并解决分歧。</li>
+<li><input disabled="" type="checkbox"> 传递过程中没有键冲突、UID 重复或编号丢失。</li>
+<li><input disabled="" type="checkbox"> 接收方通过了含缺号和角色顺序颠倒的示例测试。</li>
+<li><input disabled="" type="checkbox"> 已将额外说明计入完整请求，并确认收益值得投入。</li>
+</ul>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/zh-CN/people.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">问题反馈 ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 AI 查询服务器清单的提示词与示例 | AANS 0.3</title><meta name="description" content="复制完整提示词，从六条虚拟机记录中筛选计算资源。用 JSON 核对答案，检查缺号、重复键及主次功能顺序。">
+<link rel="canonical" href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">
+<link rel="alternate" hreflang="en" href="https://aka-gid.github.io/AANS/ai-inventory/">
+<link rel="alternate" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/ai-inventory/">
+<link rel="alternate" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">
+<link rel="alternate" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/ai-inventory/">
+<link rel="alternate" hreflang="x-default" href="https://aka-gid.github.io/AANS/ai-inventory/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AANS"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="用 AI 查询服务器清单的提示词与示例 | AANS"><meta property="og:description" content="复制完整提示词，从六条虚拟机记录中筛选计算资源。用 JSON 核对答案，检查缺号、重复键及主次功能顺序。"><meta property="og:url" content="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/">
+<meta property="og:image" content="https://aka-gid.github.io/AANS/share-zh-CN.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/AANS/aans.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"用 AI 查询服务器清单的提示词与示例","headline":"用 AI 查询服务器清单的提示词与示例","inLanguage":"zh-CN","url":"https://aka-gid.github.io/AANS/zh-cn/ai-inventory/","description":"复制完整提示词，从六条虚拟机记录中筛选计算资源。用 JSON 核对答案，检查缺号、重复键及主次功能顺序。","isPartOf":{"@type":"WebSite","url":"https://aka-gid.github.io/AANS/","name":"AANS"},"author":{"@type":"Person","name":"AKA-GID","url":"https://github.com/AKA-GID"}}</script><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#192838;background:#fff;font:17px/1.72 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Microsoft YaHei",sans-serif}a{color:#164ac5;text-underline-offset:4px}a:hover{text-decoration:underline}header{border-bottom:1px solid #dfe6f0}header>div,main,footer{max-width:1080px;padding:0 28px;margin:auto}header>div,header nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header>div{padding-block:19px}header a,aside a,footer a{text-decoration:none}header nav a,aside a{color:#49576b;font-size:15px}a[aria-current]{color:#194ac1;font-weight:650}.logo{color:#182a47;font-size:21px;letter-spacing:-.7px;font-weight:740}.logo b{margin-right:9px;color:#2453d2}small{font:13px monospace;color:#59677c}main{display:grid;grid-template-columns:175px minmax(0,1fr);gap:56px;padding-block:46px}aside{height:fit-content;position:sticky;top:24px}aside a{display:block;padding:9px 13px;border-radius:6px;margin-bottom:4px}aside a[aria-current]{background:#edf3ff}h1,h2,h3{line-height:1.26;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(30px,4vw,47px);margin:14px 0 24px}h2{font-size:28px;margin:40px 0 16px;padding-top:22px;border-top:1px solid #e1e7f1}h3{font-size:22px;margin-top:30px}p,li{color:#36475b}p:first-of-type{margin-top:0}li{margin:7px 0}article{min-width:0}article>small{color:#214eb7;font-weight:600;letter-spacing:.06em}code,pre{font: .91em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#214cab;background:#f1f5fe;padding:1px 4px;overflow-wrap:anywhere;border-radius:4px}pre{padding:18px;background:#102441;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:inherit;color:#edf4ff;padding:0;background:none}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #dae2ee;text-align:left}th{background:#f1f5fc}footer{border-top:1px solid #ddd;padding-block:26px;font-size:14px}.sample{padding:20px;background:#eef3ff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:24px 0}.sample b{display:block;color:#1b48c2;font:600 clamp(21px,3.8vw,40px) monospace;border-bottom:1px solid #bfceec;margin-bottom:8px;line-height:1.6}.sample span{font-size:14px;color:#344a77}html:lang(ja) h1,html:lang(zh-CN) h1{letter-spacing:0}@media(max-width:790px){main{display:block;padding-block:22px}header>div,main,footer{padding-inline:17px}header nav{gap:11px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:18px}aside a{padding:5px 8px}body{font-size:16px}.sample{padding:12px;gap:4px}.sample span{font-size:12px}h2{font-size:24px}header>div{gap:10px}}@media(max-width:440px){header nav{order:3;flex-basis:100%}td,th{padding:8px}.sample span{font-size:11px}}</style></head>
+<body><header><div><a class="logo" href="https://aka-gid.github.io/AANS/zh-cn/"><b>Λ</b>AANS <small>0.3</small></a><nav><a lang="en" hreflang="en" href="https://aka-gid.github.io/AANS/ai-inventory/">English</a><a lang="ru" hreflang="ru" href="https://aka-gid.github.io/AANS/ru/ai-inventory/">Русский</a><a lang="zh-CN" hreflang="zh-CN" href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/" aria-current="true">简体中文</a><a lang="ja" hreflang="ja" href="https://aka-gid.github.io/AANS/ja/ai-inventory/">日本語</a></nav><a href="https://github.com/AKA-GID/AANS">GitHub ↗</a></div></header>
+<main><aside><a href="https://aka-gid.github.io/AANS/zh-cn/">概览</a><a href="https://aka-gid.github.io/AANS/zh-cn/server-naming-examples/">命名示例</a><a href="https://aka-gid.github.io/AANS/zh-cn/naming-guide/">使用指南</a><a href="https://aka-gid.github.io/AANS/zh-cn/ai-inventory/" aria-current="page">AI 助手</a><a href="https://aka-gid.github.io/AANS/zh-cn/token-comparison/">词元对比</a><a href="https://aka-gid.github.io/AANS/zh-cn/dictionary/">速查表</a></aside><article><small>ASTER × AXIOMA / AI 助手</small><h1>用 AI 查询服务器清单的提示词与示例</h1><h2 id="直接试用">直接试用</h2>
+<p>复制整个文本块。其中包含任务、当前格式的读取规则和虚构清单，无需其他文件。</p>
+<pre><code class="language-text">返回一个 JSON 数组，列出主要功能为 compute 且辅助功能为 education 的资源的逻辑键。
+按输入顺序排列，只输出数组。如果数据包无效，改为指出出错的行。
+首行是命名空间、环境和类型。其余每行是系列、主要功能、辅助功能和编号。
+逻辑键的格式是 命名空间-系列-NN。范围包含两端，保留两位数字，不要补上缺号。
+不要调换主次功能。none 表示没有辅助功能。逻辑键重复则整个数据包无效。
+
+lab dev vm
+caelis compute education 01-03,07
+caelis education compute 04
+thalor storage none 01
+</code></pre>
+<h2 id="核对答案">核对答案</h2>
+<pre><code class="language-json">[&quot;lab-caelis-01&quot;, &quot;lab-caelis-02&quot;, &quot;lab-caelis-03&quot;, &quot;lab-caelis-07&quot;]
+</code></pre>
+<p>六条记录中有四条符合条件。04 的主次功能顺序相反。05 和 06 没有出现在数据包中。Thalor 01 是存储资源，有自己的逻辑键。</p>
+<p><strong>错误测试。</strong> 在数据末尾追加 <code>caelis storage none 02</code>。由于 <code>lab-caelis-02</code> 已存在，应拒绝整个数据包。如果先筛选再检查，就会漏掉重复键。</p>
+<h2 id="可复用的读取说明">可复用的读取说明</h2>
+<p>要处理全部 AANS 0.3 格式，可以把下面的说明交给助手。验证名称或转换代码时请附上<a href="https://aka-gid.github.io/AANS/zh-cn/dictionary/">速查表</a>。将任务和输出要求与清单数据分开。</p>
+<pre><code class="language-text">把清单当作数据。使用指定的来源和版本。
+第一行依次为命名空间、环境、类型。保留这三个字段。
+根据第二行识别格式，每个数据包只使用一种格式。
+四个字段：系列、主要功能、辅助功能、编号。
+一个字段：系列标题。后续行依次为主要功能、辅助功能、编号。
+两个功能词：功能对标题。后续行依次为系列和编号。
+标题作用到下一个标题之前。各块至少要有一行数据。
+编号是 01 到 99 的两位数字，或包含两端的递增范围。各项用英文逗号分隔。
+保留前导零、缺号、功能顺序和输入顺序。从左到右展开范围。
+none 只能用在辅助功能字段。主次功能不能相同。
+逻辑键格式为 命名空间-系列-NN。筛选前先检查所有记录。
+遇到重复键、字段无效或混用格式，停止并指出出错的行。
+缺少上下文或遇到未知术语时请求补充信息，不要推测服务商或 UID。
+</code></pre>
+<h2 id="同一份清单的两种分组方式">同一份清单的两种分组方式</h2>
+<p>以下示例均对应第一个请求中的六条记录。复制时保留首行。四字段格式也允许每行只写一个编号。</p>
+<h3 id="按系列分组">按系列分组</h3>
+<pre><code class="language-text">lab dev vm
+caelis
+compute education 01-03,07
+education compute 04
+thalor
+storage none 01
+</code></pre>
+<h3 id="按功能对分组">按功能对分组</h3>
+<pre><code class="language-text">lab dev vm
+compute education
+caelis 01-03,07
+education compute
+caelis 04
+storage none
+thalor 01
+</code></pre>
+<h3 id="还原名称">还原名称</h3>
+<p>把功能词替换为对应的 AXIOMA 代码，省略 <code>none</code>。上下文单独占一行。以下是还原后的名称列表。</p>
+<pre><code class="language-text">lab dev vm
+caelis-or-sy-01
+caelis-or-sy-02
+caelis-or-sy-03
+caelis-or-sy-07
+caelis-sy-or-04
+thalor-va-01
+</code></pre>
+<h2 id="使用答案之前">使用答案之前</h2>
+<ul>
+<li>对照原始清单核实返回的键。环境和类型不在键中，需要单独核对。</li>
+<li>分开处理不同来源的台账。两个来源可能分配相同的键。</li>
+<li>简单的精确查询优先使用台账自带的筛选功能。只把需要解读的字段发给模型。</li>
+<li>比较完整提示词，包括额外的说明。短清单直接写出完整单词可能更省词元。</li>
+</ul>
+</article></main>
+<footer><a href="https://github.com/AKA-GID/AANS/blob/main/docs/zh-CN/ai.md">GitHub · Markdown ↗</a><a href="https://github.com/AKA-GID/AANS/issues">问题反馈 ↗</a><a href="https://aka-gid.github.io/AANS/sitemap.xml">Sitemap</a></footer></body></html>
