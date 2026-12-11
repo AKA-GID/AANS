@@ -1,6 +1,8 @@
 # AANS 0.3 для ИИ-ассистентов
 
-[Главная](../../README.ru.md) · [English](../en/ai.md) · [Справочник](../reference.md) · [Для людей](people.md)
+[Главная](../../README.ru.md) · [Справочник](../reference.md) · [Для людей](people.md) · [Когда AANS выигрывает и какие инструменты готовятся](comparison.md)
+
+[English](../en/ai.md) · Русский · [简体中文](../zh-CN/ai.md) · [日本語](../ja/ai.md)
 
 ## Попробуйте один запрос
 

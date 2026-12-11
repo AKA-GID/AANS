@@ -1,6 +1,8 @@
 # AANS 0.3 for people
 
-[Home](../../README.md) · [Русский](../ru/people.md) · [Dictionary](../reference.md) · [AI handoff](ai.md)
+[Home](../../README.md) · [Dictionary](../reference.md) · [AI handoff](ai.md) · [Performance and tool plans](comparison.md)
+
+English · [Русский](../ru/people.md) · [简体中文](../zh-CN/people.md) · [日本語](../ja/people.md)
 
 ## Start with one lab
 

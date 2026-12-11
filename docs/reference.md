@@ -1,6 +1,6 @@
 # AANS 0.3 · Reference / Справочник
 
-[English](../README.md) · [Русский](../README.ru.md)
+[English](../README.md) · [Русский](../README.ru.md) · [简体中文](zh-CN/reference.md) · [日本語](ja/reference.md)
 
 ## ASTER
 

@@ -1,6 +1,8 @@
 # AANS · ASTER × AXIOMA Naming Standard
 
-**0.3 · Working draft**  ·  English / [Русский](README.ru.md)
+**0.3 · Working draft**
+
+English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 AANS gives a small infrastructure team a consistent way to label machines and share an inventory with an AI assistant. You can try it alongside your existing hostnames.
 
@@ -36,5 +38,11 @@ The logical key of the last machine is `lab-caelis-07`. Keep that key when its r
 Try AANS for a teaching lab, a homelab or a small inventory with repeating roles. Keep native IDs and labels for platform operations. For a one-off question, a plain table may take fewer tokens once you include the instructions.
 
 This repository contains **guides only**. All examples use fictional resources. No installation is required.
+
+**Where AANS helps.** On 48 machines with repeating roles, the list took 116 tokens versus 127 for grouped TOON and 122 for a grouped table. This assumes a known format and reorderable rows (`o200k_base`). With the original order preserved, AANS used 331 tokens.
+
+**Next tools.** A naming checker and a CLI for packing and restoring lists are the first planned public tools. Local prototypes exist. No public release date has been set.
+
+[Performance and tool plans](docs/en/comparison.md)
 
 [Token costs and limits](docs/en/people.md#token-costs) · [AI answer check](docs/en/ai.md#answer-check) · [Report an ambiguous example](https://github.com/AKA-GID/AANS/issues)

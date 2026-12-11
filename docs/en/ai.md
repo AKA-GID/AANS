@@ -1,6 +1,8 @@
 # AANS 0.3 for AI assistants
 
-[Home](../../README.md) · [Русский](../ru/ai.md) · [Dictionary](../reference.md) · [Human guide](people.md)
+[Home](../../README.md) · [Dictionary](../reference.md) · [Human guide](people.md) · [Performance and tool plans](comparison.md)
+
+English · [Русский](../ru/ai.md) · [简体中文](../zh-CN/ai.md) · [日本語](../ja/ai.md)
 
 ## Try one request
 

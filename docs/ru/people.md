@@ -1,6 +1,8 @@
 # AANS 0.3 для людей
 
-[Главная](../../README.ru.md) · [English](../en/people.md) · [Справочник](../reference.md) · [Передача ИИ](ai.md)
+[Главная](../../README.ru.md) · [Справочник](../reference.md) · [Передача ИИ](ai.md) · [Когда AANS выигрывает и какие инструменты готовятся](comparison.md)
+
+[English](../en/people.md) · Русский · [简体中文](../zh-CN/people.md) · [日本語](../ja/people.md)
 
 ## Начните с одной лаборатории
 
