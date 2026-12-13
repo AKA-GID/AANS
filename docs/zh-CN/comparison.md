@@ -16,9 +16,12 @@
 | TOON 字符串 | 735 | 752 |
 | 分组 TOON | 397 | 398 |
 | 按系列分组的表格 | 373 | 376 |
+| 可选择分组方式的表格 | 359 | 362 |
 | AANS | 359 | 362 |
 
 与紧凑的 JSON 对象数组相比，两种编码均节省 79.6%。与分组 TOON 相比分别节省 9.6% 和 9.0%，与按系列分组的表格相比分别节省 3.8% 和 3.7%。大部分收益来自分组本身。
+
+对照表采用相同的编号区间，每份清单从逐行写出各字段、按系列分组、按功能对分组三种方式中选择最短的形式。两种编码下，六份清单逐一与 AANS 持平。相差 14 个词元的结果只适用于固定按系列分组的表格。
 
 ## 不同场景的差距
 
@@ -51,6 +54,37 @@ veyra 01-10
 **在这个例子中，AANS 比按系列分组的表格节省 24.2% 的词元，比分组 TOON 节省 28.8%。**
 
 使用 `o200k_base` 时，此数据包占 47 个词元，按系列分组的表格占 62 个。要还原表格，保留首行，然后每个系列单独写一行，在其下一行重复写入 `compute education 01-10`。保留相同首行并将表格主体各行编码为 TOON 字符串数组，共需 66 个词元。手工按功能分组也能达到 AANS 在此例中的效果。
+
+将这 60 台虚拟机写成紧凑的 JSON 数组，字段名和功能会重复 60 次，在 `o200k_base` 下共需 1,017 个词元。用 47 个词元传递同样的字段，比这种 JSON 写法节省 **95.4%**。这个例子特意选用了功能完全相同的虚拟机。按功能分组的表格也只需 47 个词元。
+
+<details>
+<summary>依次复算 JSON、按系列分组和按功能分组的词元数</summary>
+
+```python
+import json
+import tiktoken
+
+series = "aster caelis nerion oryx thalor veyra".split()
+rows = [
+    dict(series=s, primary="compute", secondary="education", id=f"{i:02}")
+    for s in series for i in range(1, 11)
+]
+bodies = [
+    json.dumps(rows, separators=(",", ":")),
+    "\n".join(f"{s}\ncompute education 01-10" for s in series),
+    "compute education\n" + "\n".join(f"{s} 01-10" for s in series),
+]
+for name in ("o200k_base", "cl100k_base"):
+    enc = tiktoken.get_encoding(name)
+    print(name, [len(enc.encode("lab dev vm\n" + body)) for body in bodies])
+```
+
+```text
+o200k_base [1017, 62, 47]
+cl100k_base [1027, 63, 48]
+```
+
+</details>
 
 ## 何时可以不用 AANS
 

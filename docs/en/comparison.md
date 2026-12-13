@@ -16,9 +16,12 @@ Input tokens, lower is better. The receiver knows each format. Rows may move. Ea
 | TOON strings | 735 | 752 |
 | Grouped TOON | 397 | 398 |
 | Grouped table | 373 | 376 |
+| Table with a choice of layouts | 359 | 362 |
 | AANS | 359 | 362 |
 
 AANS used 79.6% fewer tokens than compact JSON objects on both encodings. The closer comparisons are grouped TOON (9.6% and 9.0% fewer) and a grouped table (3.8% and 3.7% fewer). Most of the savings come from grouping.
+
+For each inventory, the flexible table takes the shortest of three layouts with the same ID ranges. It can repeat fields on each row, group by series or group by role pair. It matched AANS in every inventory on both encodings. The 14-token difference applies only to the fixed series-first table.
 
 ## Where the difference comes from
 
@@ -51,6 +54,37 @@ veyra 01-10
 **24.2% fewer tokens than the series-first table and 28.8% fewer than grouped TOON** in this example.
 
 With `o200k_base`, the packet costs 47 tokens. A series-first table uses 62. To reconstruct that table, keep the first line, then write each series on its own line followed by `compute education 01-10` on the next. Encoding those table lines as a TOON string array under the same header uses 66. A reader who groups by role manually can get the same benefit.
+
+For these 60 VMs, a compact JSON array repeats the same field names and roles 60 times. It takes 1,017 tokens in `o200k_base`. The 47-token packet saves **95.4%** against that representation. This is a best-case illustration of repetition. A table grouped by role fits in the same 47 tokens.
+
+<details>
+<summary>Reproduce the counts for JSON, series-first and role-first layouts</summary>
+
+```python
+import json
+import tiktoken
+
+series = "aster caelis nerion oryx thalor veyra".split()
+rows = [
+    dict(series=s, primary="compute", secondary="education", id=f"{i:02}")
+    for s in series for i in range(1, 11)
+]
+bodies = [
+    json.dumps(rows, separators=(",", ":")),
+    "\n".join(f"{s}\ncompute education 01-10" for s in series),
+    "compute education\n" + "\n".join(f"{s} 01-10" for s in series),
+]
+for name in ("o200k_base", "cl100k_base"):
+    enc = tiktoken.get_encoding(name)
+    print(name, [len(enc.encode("lab dev vm\n" + body)) for body in bodies])
+```
+
+```text
+o200k_base [1017, 62, 47]
+cl100k_base [1027, 63, 48]
+```
+
+</details>
 
 ## When to skip it
 

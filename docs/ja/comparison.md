@@ -16,9 +16,12 @@
 | TOON 文字列 | 735 | 752 |
 | グループ化した TOON | 397 | 398 |
 | 系列別の表 | 373 | 376 |
+| グループ化を選べる表 | 359 | 362 |
 | AANS | 359 | 362 |
 
 空白を省いた JSON オブジェクト配列に比べ、両方のエンコーディングで 79.6% 削減できました。グループ化した TOON に比べると 9.6% と 9.0%、系列別の表に比べると 3.8% と 3.7% の削減です。効果の大部分はグループ化によるものです。
+
+比較用の表でも同じ番号範囲を使い、各行に全項目を書く方式、系列別、役割の組み合わせ別の三つから台帳ごとに最短のものを選びました。どちらのエンコーディングでも全 6 件で AANS と同じ長さでした。14 トークンの差は系列別に固定した表との比較に限られます。
 
 ## 条件ごとの違い
 
@@ -51,6 +54,37 @@ veyra 01-10
 **この例では系列別の表に比べて 24.2%、グループ化した TOON に比べて 28.8% のトークンを削減できました。**
 
 `o200k_base` では上のパケットが 47 トークン、系列別の表が 62 トークンです。表を再現するには先頭行を残し、各系列を 1 行ずつ書き、そのたびに次の行に `compute education 01-10` を書きます。同じヘッダーを付け、表の各行を TOON の文字列配列にすると 66 トークンです。手作業でも役割別にまとめれば同じ効果が得られます。
+
+この 60 台を空白を省いた JSON 配列にすると、項目名と役割が 60 回繰り返され、`o200k_base` で 1,017 トークンになります。47 トークンの一覧では、この JSON に比べて **95.4%** 削減できます。全台の役割が同じという有利な条件での例です。役割別にまとめた表も 47 トークンです。
+
+<details>
+<summary>JSON、系列別の表、役割別の表の順に計測する</summary>
+
+```python
+import json
+import tiktoken
+
+series = "aster caelis nerion oryx thalor veyra".split()
+rows = [
+    dict(series=s, primary="compute", secondary="education", id=f"{i:02}")
+    for s in series for i in range(1, 11)
+]
+bodies = [
+    json.dumps(rows, separators=(",", ":")),
+    "\n".join(f"{s}\ncompute education 01-10" for s in series),
+    "compute education\n" + "\n".join(f"{s} 01-10" for s in series),
+]
+for name in ("o200k_base", "cl100k_base"):
+    enc = tiktoken.get_encoding(name)
+    print(name, [len(enc.encode("lab dev vm\n" + body)) for body in bodies])
+```
+
+```text
+o200k_base [1017, 62, 47]
+cl100k_base [1027, 63, 48]
+```
+
+</details>
 
 ## 導入を見送ってよい場合
 
