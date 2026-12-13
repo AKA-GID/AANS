@@ -1,52 +1,35 @@
-# AANS · Server naming conventions for infrastructure teams
+# AANS · Server naming conventions for cloud resources and VMs
 
 **0.3 · Working draft** · ASTER × AXIOMA Naming Standard
 
 English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Documentation](https://aka-gid.github.io/AANS/)
 
-AANS helps small teams name servers, keep track of virtual machines and share infrastructure inventories with AI assistants. Keep your existing hostnames and add AANS labels in a spreadsheet or asset register.
+AANS labels describe a server’s role in an inventory. Store the label alongside the existing hostname and platform instance ID. This repository contains documentation only. All examples are fictional.
 
-[Server naming examples for development and production](docs/en/examples.md)
+## Label structure
 
-[服务器命名规范与云资源命名示例](README.zh-CN.md) · [サーバーの命名規則とホスト名の付け方](README.ja.md)
+`series-primary[-secondary]-nn`
 
-| [For people →](docs/en/people.md) | [For AI →](docs/en/ai.md) | [Reference →](docs/reference.md) |
-| --- | --- | --- |
-| Name a resource and track changes | Copy a prompt and check the answer | Look up series, roles and context fields |
+In `caelis-or-sy-07`, the ASTER series is `caelis` and the number is `07`. The first AXIOMA code gives the primary service. The optional second code qualifies it.
 
-## Read one name
+| Role order | Resource |
+| --- | --- |
+| `or-sy` (`compute education`) | VM that provides compute for coursework |
+| `sy-or` (`education compute`) | Course platform with a built-in compute environment |
 
-`caelis-or-sy-07` is the seventh numbered member of the Caelis series. It provides compute for education.
+Assign each number from `01` to `99` only once per scope and series, across all environments and resource types. In scope `lab`, the logical key is `lab-caelis-07`. It stays the same when roles change.
 
-| `caelis` | `or` | `sy` | `07` |
-| --- | --- | --- | --- |
-| ASTER series | Primary service | Optional specialization | Instance number |
+[Codes and fields](docs/reference.md) · [Allocation and change history](docs/en/people.md) · [Development and production examples](docs/en/examples.md)
 
-**Order matters.** A student VM that provides computing power gets `or-sy`. A course platform with a built-in computing environment gets `sy-or`. The two serve different needs.
-
-## Share a list
-
-Four machines in one development environment can travel in two lines.
+## Inventory packet
 
 ```text
 lab dev vm
 caelis compute education 01-03,07
 ```
 
-The header supplies scope, environment and resource type. The second line expands to **01, 02, 03 and 07**. Gaps are intentional. The words let a new reader interpret the list without learning the codes first.
+The header specifies scope, environment and resource type. The row lists four VMs with the same roles, numbered `01`, `02`, `03` and `07`. Keep the gaps when expanding the range.
 
-The logical key of the last machine is `lab-caelis-07`. Keep that key when its role changes. Keep the platform's own identifier separately to tell whether a machine was replaced.
+When comparing token counts for an AI request, include the format instructions. For a single request, a plain table can cost less.
 
-## When to use it
-
-Try AANS for a teaching lab, a homelab or a small inventory with repeating roles. Keep native IDs and labels for platform operations. For a one-off question, a plain table may take fewer tokens once you include the instructions.
-
-This repository contains **guides only**. All examples use fictional resources. No installation is required.
-
-**Where AANS helps.** On 48 machines with repeating roles, the list took 116 tokens versus 127 for grouped TOON and 122 for a grouped table. This assumes a known format and reorderable rows (`o200k_base`). With the original order preserved, AANS used 331 tokens.
-
-**Next tools.** A naming checker and a CLI for packing and restoring lists are the first planned public tools. Local prototypes exist. No public release date has been set.
-
-[Performance and tool plans](docs/en/comparison.md)
-
-[Token costs and limits](docs/en/people.md#token-costs) · [AI answer check](docs/en/ai.md#answer-check) · [Report an ambiguous example](https://github.com/AKA-GID/AANS/issues)
+[AI prompt](docs/en/ai.md) · [Expected answer](docs/en/ai.md#answer-check) · [Token costs](docs/en/people.md#token-costs) · [Format comparison](docs/en/comparison.md) · [Issues](https://github.com/AKA-GID/AANS/issues)
