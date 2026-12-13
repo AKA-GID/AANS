@@ -57,6 +57,8 @@ In a [worked example with 60 similar VMs](docs/en/comparison.md), a shared role 
 
 ## Should you adopt AANS?
 
+**Already using Ansible inventory or a CMDB?** Keep it as the source of truth. If two teams need a shared export, try mapping their existing role fields to AANS when exporting. Compare the result with a plain export using agreed column names. Adopt AANS only if it reduces reconciliation work enough to justify maintaining that mapping. We have no evidence of that advantage yet.
+
 **Try it** if operators regularly reconcile snapshots, use different names for the same service or hand off lists of similar machines. A shared vocabulary tells people which role comes first. The stable key connects snapshots. The packet rules give the recipient a way to check the IDs and roles.
 
 **Keep your current scheme** if it already covers these needs. Each series has only 99 numbers per scope, including retired numbers. High turnover can exhaust them quickly.
