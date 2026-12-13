@@ -1,6 +1,6 @@
 # AANS · Server naming conventions for cloud resources and VMs
 
-**0.3 · Working draft** · ASTER × AXIOMA Naming Standard
+**[0.3](https://github.com/AKA-GID/AANS/tree/v0.3) · Frozen draft · 2026-12-13** · ASTER × AXIOMA Naming Standard
 
 English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Documentation](https://aka-gid.github.io/AANS/)
 

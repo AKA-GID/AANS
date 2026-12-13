@@ -1,6 +1,6 @@
 # AANS · サーバーとクラウドリソースの命名規則
 
-**0.3 · 作業草案** · ASTER × AXIOMA Naming Standard
+**[0.3](https://github.com/AKA-GID/AANS/tree/v0.3) · 仕様凍結済みの草案 · 2026-12-13** · ASTER × AXIOMA Naming Standard
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · 日本語 · [ドキュメントサイト](https://aka-gid.github.io/AANS/ja/)
 
